@@ -22,27 +22,40 @@ export const submitContact = async (
 
     const { name, email, subject, message } = req.body;
 
-    const contact = await Contact.create({
-      name,
-      email,
-      subject,
-      message,
-      status: "unread",
-    });
+    // Keep a copy for the admin inbox when the database is up; email must not depend on it
+    const contact = await Contact.create({ name, email, subject, message, status: "unread" }).catch(
+      (error: unknown) => {
+        console.error("[Contact] Could not save the message:", error);
+        return null;
+      },
+    );
 
-    void sendContactEmail({ name, email, subject, message }).catch((error) => {
-      console.error("[Contact] Email delivery failed:", error);
-    });
+    const emailSent = await sendContactEmail({ name, email, subject, message }).then(
+      () => true,
+      (error: unknown) => {
+        console.error("[Contact] Email delivery failed:", error);
+        return false;
+      },
+    );
+
+    if (!contact && !emailSent) {
+      res.status(503).json({
+        success: false,
+        message: "Your message could not be delivered. Please send it with Gmail instead.",
+      });
+      return;
+    }
 
     res.status(201).json({
       success: true,
       message: "Your message was received successfully.",
       data: {
-        id: contact._id,
-        name: contact.name,
-        email: contact.email,
-        subject: contact.subject,
-        createdAt: contact.createdAt,
+        id: contact?._id,
+        emailSent,
+        name,
+        email,
+        subject,
+        createdAt: contact?.createdAt ?? new Date(),
       },
     });
   } catch (error) {
@@ -57,7 +70,7 @@ export const getContactMessages = async (
   next: NextFunction,
 ): Promise<void> => {
   try {
-    const messages = await Contact.find().sort({ createdAt: -1 });
+    const messages = await Contact.find({}, { orderBy: `"createdAt" DESC` });
     res.status(200).json({
       success: true,
       count: messages.length,
@@ -75,7 +88,7 @@ export const updateContactStatus = async (
   next: NextFunction,
 ): Promise<void> => {
   try {
-    const { id } = req.params;
+    const id = String(req.params.id);
     const { status } = req.body;
 
     if (!["unread", "read", "replied"].includes(status)) {
@@ -83,11 +96,7 @@ export const updateContactStatus = async (
       return;
     }
 
-    const message = await Contact.findByIdAndUpdate(
-      id,
-      { status },
-      { new: true, runValidators: true },
-    );
+    const message = await Contact.update(id, { status });
 
     if (!message) {
       res.status(404).json({ success: false, message: "Message not found" });
@@ -111,10 +120,8 @@ export const deleteContactMessage = async (
   next: NextFunction,
 ): Promise<void> => {
   try {
-    const { id } = req.params;
-    const message = await Contact.findByIdAndDelete(id);
-
-    if (!message) {
+    const id = String(req.params.id);
+    if (!(await Contact.remove(id))) {
       res.status(404).json({ success: false, message: "Message not found" });
       return;
     }

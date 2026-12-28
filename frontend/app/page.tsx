@@ -1,84 +1,41 @@
 import React from 'react';
 import { Hero } from '@/components/Hero';
-import { About } from '@/components/About';
 import { Skills } from '@/components/Skills';
 import { Projects } from '@/components/Projects';
-import { GitHubProjects } from '@/components/GitHubProjects';
 import { Experience } from '@/components/Experience';
 import { Education } from '@/components/Education';
-import { Contact } from '@/components/Contact';
-import {
-  FALLBACK_PROFILE,
-  FALLBACK_PROJECTS,
-  FALLBACK_SKILLS,
-  FALLBACK_REPOS,
-} from '@/lib/utils';
-import { Profile, Project, Skill, GitHubRepo } from '@/types';
-
-// Server-side fetching helper with graceful fallback
-async function getData() {
-  const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
-
-  let profile: Profile = FALLBACK_PROFILE;
-  let projects: Project[] = FALLBACK_PROJECTS;
-  let skills: Skill[] = FALLBACK_SKILLS;
-  let repos: GitHubRepo[] = FALLBACK_REPOS;
-
-  try {
-    const [pRes, prRes, sRes, gRes] = await Promise.allSettled([
-      fetch(`${apiUrl}/profile`, { next: { revalidate: 60 }, signal: AbortSignal.timeout(1500) }).then((r) => r.json()),
-      fetch(`${apiUrl}/projects?featured=true`, { next: { revalidate: 60 }, signal: AbortSignal.timeout(1500) }).then((r) => r.json()),
-      fetch(`${apiUrl}/skills`, { next: { revalidate: 60 }, signal: AbortSignal.timeout(1500) }).then((r) => r.json()),
-      fetch(`${apiUrl}/github/repos`, { next: { revalidate: 300 }, signal: AbortSignal.timeout(1500) }).then((r) => r.json()),
-    ]);
-
-    if (pRes.status === 'fulfilled' && pRes.value?.success && pRes.value.data) {
-      profile = pRes.value.data;
-    }
-    if (prRes.status === 'fulfilled' && prRes.value?.success && Array.isArray(prRes.value.data)) {
-      projects = prRes.value.data;
-    }
-    if (sRes.status === 'fulfilled' && sRes.value?.success && Array.isArray(sRes.value.data)) {
-      skills = sRes.value.data;
-    }
-    if (gRes.status === 'fulfilled' && gRes.value?.success && Array.isArray(gRes.value.data)) {
-      repos = gRes.value.data;
-    }
-  } catch {
-    // If backend server is not running during build, fallbacks are safely used
-  }
-
-  return { profile, projects, skills, repos };
-}
+import { ContactDraft } from '@/components/ContactDraft';
+import { getProfile, getProjects, getSkills } from '@/lib/content';
+import { listedProjects } from '@/lib/utils';
 
 export default async function HomePage() {
-  const { profile, projects, skills, repos } = await getData();
+  const [profile, projects, skills] = await Promise.all([
+    getProfile(),
+    getProjects(),
+    getSkills(),
+  ]);
 
   return (
-    <div className="flex flex-col space-y-4">
+    <div className="flex flex-col">
       {/* Hero Section */}
       <Hero profile={profile} />
 
-      {/* About Summary */}
-      <About profile={profile} />
-
       {/* Featured Projects */}
-      <Projects projects={projects} showViewAllButton={true} />
-
-      {/* Live GitHub Integration */}
-      <GitHubProjects initialRepos={repos} />
+      <Projects projects={listedProjects(projects)} showViewAllButton={true} />
 
       {/* Skills Matrix */}
-      <Skills skills={skills} />
+      <Skills skills={skills} compact />
 
-      {/* Experience Timeline */}
-      <Experience />
+      {/* Experience and education, side by side */}
+      <section className="border-t border-slate-200 dark:border-slate-800 py-14">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-10">
+          <Experience compact />
+          <Education compact />
+        </div>
+      </section>
 
-      {/* Education Timeline */}
-      <Education />
-
-      {/* Contact Form CTA */}
-      <Contact />
+      {/* Contact */}
+      <ContactDraft />
     </div>
   );
 }

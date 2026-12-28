@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import Link from 'next/link';
 import {
@@ -8,9 +6,6 @@ import {
   Code2,
   Terminal,
   Target,
-  BookOpen,
-  Award,
-  Layers,
   ArrowRight,
 } from 'lucide-react';
 import { Profile } from '@/types';
@@ -35,14 +30,14 @@ export const About: React.FC<AboutProps> = ({ profile }) => {
     },
     {
       icon: <Code2 className="w-5 h-5 text-cyan-500" />,
-      title: 'Full-Stack MERN Engineering',
-      subtitle: 'React, Next.js, Node.js & MongoDB',
+      title: 'Full-Stack PERN Engineering',
+      subtitle: 'React, Next.js, Node.js & PostgreSQL',
       description: 'Proven capability to create reactive frontends, RESTful APIs, JWT authentication, and secure database interactions.',
     },
     {
       icon: <Target className="w-5 h-5 text-violet-500" />,
       title: 'Career Focus',
-      subtitle: 'Full-Stack MERN & AI/ML Engineer',
+      subtitle: 'Full-Stack PERN & AI/ML Engineer',
       description: 'Prepared to contribute immediately to engineering teams, shipping clean TypeScript code, robust APIs, and intelligent systems.',
     },
   ];
@@ -78,7 +73,7 @@ export const About: React.FC<AboutProps> = ({ profile }) => {
               </p>
 
               <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-3">
-                <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold">
+                <h4 className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">
                   What I Bring to a Team:
                 </h4>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-700 dark:text-slate-300">
@@ -100,7 +95,7 @@ export const About: React.FC<AboutProps> = ({ profile }) => {
                   </li>
                   <li className="flex items-center space-x-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-                    <span>MongoDB & relational SQL database design</span>
+                    <span>PostgreSQL & relational SQL database design</span>
                   </li>
                   <li className="flex items-center space-x-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
@@ -112,7 +107,7 @@ export const About: React.FC<AboutProps> = ({ profile }) => {
               <div className="pt-4 flex items-center justify-between">
                 <Link
                   href="/experience"
-                  className="inline-flex items-center space-x-1.5 text-sm font-semibold text-indigo-600 dark:text-cyan-400 hover:underline"
+                  className="inline-flex min-h-11 items-center space-x-1.5 text-sm font-semibold text-indigo-600 dark:text-cyan-400 hover:underline"
                 >
                   <span>View detailed experience & education</span>
                   <ArrowRight className="w-4 h-4" />
@@ -133,9 +128,9 @@ export const About: React.FC<AboutProps> = ({ profile }) => {
                     {item.icon}
                   </div>
                   <div className="space-y-1">
-                    <h4 className="font-bold text-slate-900 dark:text-white text-sm">
+                    <h3 className="font-bold text-slate-900 dark:text-white text-sm">
                       {item.title}
-                    </h4>
+                    </h3>
                     <p className="text-xs font-medium text-indigo-600 dark:text-cyan-400">
                       {item.subtitle}
                     </p>

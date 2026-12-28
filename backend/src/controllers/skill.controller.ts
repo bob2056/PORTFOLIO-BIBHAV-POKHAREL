@@ -18,8 +18,7 @@ export const DEFAULT_SKILLS: Partial<ISkill>[] = [
   { name: 'REST & API Architecture', category: 'Backend', level: 88, icon: 'api', order: 5 },
 
   // Database
-  { name: 'MongoDB & Mongoose', category: 'Database', level: 88, icon: 'mongodb', order: 1 },
-  { name: 'PostgreSQL / SQL', category: 'Database', level: 82, icon: 'postgresql', order: 2 },
+  { name: 'PostgreSQL / SQL', category: 'Database', level: 82, icon: 'postgresql', order: 1 },
 
   // Programming
   { name: 'JavaScript (ES6+)', category: 'Programming', level: 92, icon: 'javascript', order: 1 },
@@ -49,12 +48,12 @@ export const DEFAULT_SKILLS: Partial<ISkill>[] = [
 export const getSkills = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const { category } = req.query;
-    const filter: any = {};
+    const filter: Partial<ISkill> = {};
     if (category && category !== 'All') {
-      filter.category = category;
+      filter.category = String(category) as SkillCategory;
     }
 
-    let skills = await Skill.find(filter).sort({ order: 1, name: 1 });
+    let skills = await Skill.find(filter, { orderBy: '"order", "name"' });
 
     if (skills.length === 0 && (!category || category === 'All')) {
       res.status(200).json({ success: true, count: DEFAULT_SKILLS.length, data: DEFAULT_SKILLS });
@@ -97,11 +96,8 @@ export const createSkill = async (req: Request, res: Response, next: NextFunctio
 // PUT /api/skills/:id (Protected)
 export const updateSkill = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
-    const { id } = req.params;
-    const skill = await Skill.findByIdAndUpdate(id, req.body, {
-      new: true,
-      runValidators: true,
-    });
+    const id = String(req.params.id);
+    const skill = await Skill.update(id, req.body);
 
     if (!skill) {
       res.status(404).json({ success: false, message: 'Skill not found' });
@@ -121,10 +117,8 @@ export const updateSkill = async (req: Request, res: Response, next: NextFunctio
 // DELETE /api/skills/:id (Protected)
 export const deleteSkill = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
-    const { id } = req.params;
-    const skill = await Skill.findByIdAndDelete(id);
-
-    if (!skill) {
+    const id = String(req.params.id);
+    if (!(await Skill.remove(id))) {
       res.status(404).json({ success: false, message: 'Skill not found' });
       return;
     }

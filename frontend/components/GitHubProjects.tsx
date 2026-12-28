@@ -6,9 +6,6 @@ import {
   Star,
   GitFork,
   ExternalLink,
-  Code2,
-  Calendar,
-  RefreshCw,
   AlertCircle,
 } from 'lucide-react';
 import api from '@/lib/axios';
@@ -17,10 +14,12 @@ import { FALLBACK_GITHUB_REPOS, formatDate } from '@/lib/utils';
 
 interface GitHubProjectsProps {
   initialRepos?: GitHubRepo[];
+  limit?: number;
 }
 
 export const GitHubProjects: React.FC<GitHubProjectsProps> = ({
   initialRepos = FALLBACK_GITHUB_REPOS,
+  limit,
 }) => {
   const [repos, setRepos] = useState<GitHubRepo[]>(initialRepos);
   const [loading, setLoading] = useState<boolean>(!initialRepos || initialRepos.length === 0);
@@ -31,8 +30,6 @@ export const GitHubProjects: React.FC<GitHubProjectsProps> = ({
     let isMounted = true;
     const fetchRepos = async () => {
       try {
-        setLoading(true);
-        setError(null);
         const res = await api.get('/github/repos');
         if (res.data?.success && Array.isArray(res.data.data)) {
           if (isMounted) {
@@ -99,7 +96,7 @@ export const GitHubProjects: React.FC<GitHubProjectsProps> = ({
             href="https://github.com/bob2056"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm font-semibold text-slate-800 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-cyan-400 hover:border-indigo-400 dark:hover:border-cyan-500/50 transition-all self-start md:self-auto shadow-sm"
+            className="inline-flex items-center gap-2 min-h-11 px-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm font-semibold text-slate-800 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-cyan-400 hover:border-indigo-400 dark:hover:border-cyan-500/50 transition-all self-start md:self-auto shadow-sm"
           >
             <Github className="w-4 h-4" />
             <span>Follow on GitHub</span>
@@ -123,7 +120,8 @@ export const GitHubProjects: React.FC<GitHubProjectsProps> = ({
               <button
                 key={lang}
                 onClick={() => setSelectedLanguage(lang)}
-                className={`px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 border ${
+                aria-pressed={isActive}
+                className={`min-h-11 px-3.5 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 border ${
                   isActive
                     ? 'bg-slate-900 text-white border-slate-900 dark:bg-cyan-500 dark:text-slate-950 dark:border-cyan-500 shadow-sm'
                     : 'bg-white/80 dark:bg-slate-900/80 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700'
@@ -150,13 +148,13 @@ export const GitHubProjects: React.FC<GitHubProjectsProps> = ({
         {/* Repositories Grid */}
         {!loading && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredRepos.map((repo) => (
+            {filteredRepos.slice(0, limit).map((repo) => (
               <a
                 key={repo.id}
                 href={repo.htmlUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative flex flex-col justify-between p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/60 backdrop-blur-sm transition-all duration-300 hover:border-indigo-400/50 dark:hover:border-cyan-500/40 hover:shadow-lg hover:-translate-y-1"
+                className="group relative flex flex-col justify-between p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/60 transition-all duration-300 hover:border-indigo-400/50 dark:hover:border-cyan-500/40"
               >
                 <div>
                   <div className="flex items-start justify-between gap-3 mb-2">
@@ -192,7 +190,7 @@ export const GitHubProjects: React.FC<GitHubProjectsProps> = ({
                   </div>
 
                   {repo.updatedAt && (
-                    <span className="text-[11px] text-slate-400">
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400">
                       {formatDate(repo.updatedAt)}
                     </span>
                   )}

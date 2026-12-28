@@ -1,20 +1,17 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import {
   ArrowLeft,
   Github,
   ExternalLink,
-  Calendar,
-  Layers,
   Sparkles,
-  CheckCircle2,
 } from 'lucide-react';
 import { FALLBACK_PROJECTS, formatDate } from '@/lib/utils';
 import { Project } from '@/types';
 import { ProjectCard } from '@/components/ProjectCard';
+import { ProjectImage } from '@/components/ProjectImage';
 
 interface ProjectDetailPageProps {
   params: Promise<{
@@ -28,6 +25,7 @@ async function getProject(slug: string): Promise<Project | null> {
   try {
     const res = await fetch(`${apiUrl}/projects/${slug}`, {
       next: { revalidate: 60 },
+      signal: AbortSignal.timeout(1500),
     });
     if (res.ok) {
       const data = await res.json();
@@ -35,7 +33,7 @@ async function getProject(slug: string): Promise<Project | null> {
         return data.data;
       }
     }
-  } catch (error) {
+  } catch {
     console.warn(`Backend API unavailable fetching slug ${slug}, checking fallbacks.`);
   }
 
@@ -89,7 +87,7 @@ export default async function ProjectDetailPage({
         <div className="mb-8">
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors"
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to All Projects</span>
@@ -109,7 +107,7 @@ export default async function ProjectDetailPage({
               </span>
             )}
             {project.createdAt && (
-              <span className="text-xs text-slate-400 font-mono">
+              <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">
                 {formatDate(project.createdAt)}
               </span>
             )}
@@ -125,20 +123,38 @@ export default async function ProjectDetailPage({
         </div>
 
         {/* Hero Image */}
-        <div className="relative aspect-[16/9] w-full rounded-3xl overflow-hidden border border-slate-200/80 dark:border-slate-800/80 bg-slate-100 dark:bg-slate-800/50 shadow-xl mb-12">
-          <Image
-            src={project.image || '/project-placeholder.jpg'}
-            alt={project.title}
-            fill
-            className="object-cover"
-            priority
+        <div className="relative aspect-[16/9] w-full rounded-3xl overflow-hidden border border-slate-200/80 dark:border-slate-800/80 bg-slate-100 dark:bg-slate-800/50 mb-12">
+          <ProjectImage
+            key={project.image}
+            src={project.image}
+            title={project.title}
+            technologies={project.technologies}
+            repoUrl={project.githubUrl}
+            sizes="(max-width: 1024px) 100vw, 960px"
+            preload
           />
         </div>
 
+        {(project.problem || project.tradeoff) && (
+          <dl className="mb-12 grid gap-6 sm:grid-cols-2">
+            {[
+              ['Problem', project.problem],
+              ['Trade-off / result', project.tradeoff],
+            ].map(([term, text]) =>
+              text ? (
+                <div key={term} className="rounded-xl border border-slate-200 dark:border-slate-800 p-5">
+                  <dt className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">{term}</dt>
+                  <dd className="mt-2 text-sm text-slate-700 dark:text-slate-300">{text}</dd>
+                </div>
+              ) : null,
+            )}
+          </dl>
+        )}
+
         {/* Action Links & Tech Stack Bar */}
-        <div className="p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/60 backdrop-blur-sm mb-12 flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-sm">
+        <div className="p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/60 mb-12 flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-sm">
           <div className="space-y-2">
-            <span className="text-xs font-mono text-slate-400 uppercase tracking-wider block">
+            <span className="text-xs font-mono text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
               Technologies Used
             </span>
             <div className="flex flex-wrap gap-2">
@@ -159,7 +175,7 @@ export default async function ProjectDetailPage({
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white text-sm font-semibold hover:border-slate-400 transition-colors shadow-sm"
+                className="inline-flex items-center gap-2 min-h-11 px-5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white text-sm font-semibold hover:border-slate-400 transition-colors shadow-sm"
               >
                 <Github className="w-4 h-4" />
                 <span>Source Code</span>
@@ -171,7 +187,7 @@ export default async function ProjectDetailPage({
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-cyan-500 dark:to-indigo-500 text-white dark:text-slate-950 hover:opacity-95 transition-opacity shadow-md shadow-indigo-500/20 dark:shadow-cyan-500/20"
+                className="inline-flex items-center gap-2 min-h-11 px-5 rounded-xl font-semibold text-sm bg-indigo-600 dark:bg-cyan-500 text-white dark:text-slate-950 hover:opacity-95 transition-opacity"
               >
                 <span>Live Demo</span>
                 <ExternalLink className="w-4 h-4" />
@@ -181,7 +197,7 @@ export default async function ProjectDetailPage({
         </div>
 
         {/* Detailed Narrative */}
-        <div className="prose dark:prose-invert max-w-none space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed mb-16 p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/60 backdrop-blur-sm">
+        <div className="prose dark:prose-invert max-w-none space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed mb-16 p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/60">
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight border-b border-slate-200 dark:border-slate-800 pb-4">
             Architecture & Implementation Overview
           </h2>
@@ -193,10 +209,10 @@ export default async function ProjectDetailPage({
         {/* Related Projects */}
         {relatedProjects.length > 0 && (
           <div className="pt-12 border-t border-slate-200 dark:border-slate-800">
-            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-8">
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-8">
               Explore Other Projects
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            </h2>
+            <div className="flex flex-col">
               {relatedProjects.map((p) => (
                 <ProjectCard key={p.slug} project={p} />
               ))}

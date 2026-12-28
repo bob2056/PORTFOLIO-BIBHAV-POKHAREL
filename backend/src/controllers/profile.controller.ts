@@ -4,13 +4,13 @@ import { Profile } from '../models/Profile';
 // Default Bibhav Pokharel profile fallback if DB empty
 const DEFAULT_PROFILE = {
   fullName: 'Bibhav Pokharel',
-  professionalTitle: 'Advanced Computing Student | Full-Stack MERN & AI/ML Developer',
+  professionalTitle: 'Advanced Computing Student | Full-Stack PERN & AI/ML Developer',
   shortIntro:
-    'Passionate Advanced Computing student and Software Developer specializing in full-stack MERN (MongoDB, Express, React, Node.js, Next.js) web applications and applied AI / Machine Learning solutions.',
+    'Passionate Advanced Computing student and Software Developer specializing in full-stack PERN (PostgreSQL, Express, React, Node.js, Next.js) web applications and applied AI / Machine Learning solutions.',
   aboutDescription:
-    'I am an MSc Advanced Computing student at Keele University / British College, with a BSc in CSIT from Tribhuvan University (2019-2023). My core focus centers on modern full-stack MERN engineering (Next.js, React, Node.js, Express, MongoDB, TypeScript) and applied AI / Machine Learning pipelines in Python (Scikit-learn, neural networks, predictive modeling, NLP). Currently seeking opportunities as a Full-Stack MERN Developer, AI/ML Engineer, or Software Engineer.',
+    'I am an MSc Advanced Computing student at Keele University / British College, with a BSc in CSIT from Tribhuvan University (2019-2023). My core focus centers on modern full-stack PERN engineering (Next.js, React, Node.js, Express, PostgreSQL, TypeScript) and applied AI / Machine Learning pipelines in Python (Scikit-learn, neural networks, predictive modeling, NLP). Currently seeking opportunities as a Full-Stack PERN Developer, AI/ML Engineer, or Software Engineer.',
   profileImage: '/profile.jpg',
-  email: 'bibhav.pokharel@example.com',
+  email: 'bibhav.bale@gmail.com',
   phone: '[ADD YOUR PHONE]',
   location: 'Kathmandu, Nepal / Keele, UK',
   githubUrl: 'https://github.com/bob2056',
@@ -18,7 +18,7 @@ const DEFAULT_PROFILE = {
   cvUrl: '[ADD YOUR CV]',
   personalWebsiteUrl: 'https://bibhavpokharel.com',
   yearsOfExperience: '1+ Years (Academic & Practical Development)',
-  availability: 'Available for Full-Stack MERN & AI/ML Developer Roles',
+  availability: 'Available for Full-Stack PERN & AI/ML Developer Roles',
 };
 
 // GET /api/profile
@@ -52,8 +52,7 @@ export const updateProfile = async (req: Request, res: Response, next: NextFunct
     if (!profile) {
       profile = await Profile.create({ ...DEFAULT_PROFILE, ...updateData });
     } else {
-      Object.assign(profile, updateData);
-      await profile.save();
+      profile = await Profile.update(String(profile._id), updateData);
     }
     res.status(200).json({
       success: true,
@@ -85,8 +84,7 @@ export const uploadProfilePhoto = async (req: Request, res: Response, next: Next
         profileImage: imageUrl,
       });
     } else {
-      profile.profileImage = imageUrl;
-      await profile.save();
+      profile = await Profile.update(String(profile._id), { profileImage: imageUrl });
     }
 
     res.status(200).json({

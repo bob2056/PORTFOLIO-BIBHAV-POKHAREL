@@ -19,17 +19,41 @@ export function formatDate(dateString?: string): string {
   }
 }
 
+export const CONTACT_EMAIL = "bibhav.bale@gmail.com";
+
+// Opens a Gmail draft in the browser, which works without a desktop mail app
+export const gmailComposeUrl = (subject = "", body = "") =>
+  `https://mail.google.com/mail/?${new URLSearchParams({ view: "cm", fs: "1", to: CONTACT_EMAIL, su: subject, body })}`;
+
+// Older entries still in the database that are not shown publicly
+const UNLISTED_TITLES = [
+  "full-stack mern blog platform",
+  "interactive web novel reader",
+  "odoo business workflow customization",
+  "cloud infrastructure & deployment demo",
+];
+
+export const isListedProject = (project: Project) =>
+  !UNLISTED_TITLES.includes(project.title.trim().toLowerCase());
+
+// The listed API projects, plus the e-commerce entry until the database has it
+export const listedProjects = (projects: Project[]) => {
+  const listed = projects.filter(isListedProject);
+  const [ecommerce] = FALLBACK_PROJECTS;
+  return listed.some((p) => p.slug === ecommerce.slug) ? listed : [ecommerce, ...listed];
+};
+
 // Fallback profile for resilient offline/development experience
 export const FALLBACK_PROFILE: Profile = {
   fullName: "Bibhav Pokharel",
   professionalTitle:
-    "Advanced Computing Student | Full-Stack MERN & AI/ML Developer",
+    "Advanced Computing Student | Full-Stack PERN & AI/ML Developer",
   shortIntro:
-    "Passionate Advanced Computing student and Software Developer specializing in full-stack MERN (MongoDB, Express, React, Node.js, Next.js) web applications and applied AI / Machine Learning solutions.",
+    "Passionate Advanced Computing student and Software Developer specializing in full-stack PERN (PostgreSQL, Express, React, Node.js, Next.js) web applications and applied AI / Machine Learning solutions.",
   aboutDescription:
-    "I am an MSc Advanced Computing student at Keele University / British College, holding a BSc in Computer Science and Information Technology (CSIT) from Tribhuvan University (2019–2023). My core focus centers on modern full-stack MERN engineering (Next.js, React, Node.js, Express, MongoDB, TypeScript) and applied AI / Machine Learning pipelines in Python (Scikit-learn, neural networks, predictive modeling, NLP). I am committed to clean code, scalable architecture, and continuous learning.",
+    "I am an MSc Advanced Computing student at Keele University / British College, holding a BSc in Computer Science and Information Technology (CSIT) from Tribhuvan University (2019–2023). My core focus centers on modern full-stack PERN engineering (Next.js, React, Node.js, Express, PostgreSQL, TypeScript) and applied AI / Machine Learning pipelines in Python (Scikit-learn, neural networks, predictive modeling, NLP). I am committed to clean code, scalable architecture, and continuous learning.",
   profileImage: "/profile.jpg",
-  email: "bibhav.pokharel@example.com",
+  email: CONTACT_EMAIL,
   phone: "[ADD YOUR PHONE]",
   location: "Kathmandu, Nepal / Keele, UK",
   githubUrl: "https://github.com/bob2056",
@@ -37,45 +61,23 @@ export const FALLBACK_PROFILE: Profile = {
   cvUrl: "[ADD YOUR CV]",
   personalWebsiteUrl: "https://bibhavpokharel.com",
   yearsOfExperience: "1+ Years (Academic & Practical Development)",
-  availability: "Available for Full-Stack MERN & AI/ML Developer Roles",
+  availability: "Available for Full-Stack PERN & AI/ML Developer Roles",
 };
 
 // Fallback featured projects
 export const FALLBACK_PROJECTS: Project[] = [
   {
     _id: "p1",
-    title: "Full-Stack MERN Blog Platform",
-    slug: "full-stack-mern-blog-platform",
+    title: "E-Commerce Platform",
+    slug: "ecommerce-platform",
     shortDescription:
-      "Scalable blogging platform built with React, Node.js, Express, MongoDB, and TypeScript featuring JWT authentication and rich markdown.",
+      "E-commerce web app with a Next.js storefront and admin panel on a TypeScript / Express API.",
     fullDescription:
-      "A comprehensive full-stack blogging system built with modern best practices. Features include role-based access control (RBAC), robust authentication with JSON Web Tokens, responsive reader UI, comment system, category filtering, and optimized MongoDB aggregations for performance.",
-    technologies: [
-      "React",
-      "TypeScript",
-      "Node.js",
-      "Express",
-      "MongoDB",
-      "Tailwind CSS",
-    ],
+      "A full-stack e-commerce project: a Next.js storefront and admin panel for brands, categories and banners, backed by a TypeScript / Express API with JWT authentication, role-based access, image uploads and real-time chat over Socket.IO.",
+    technologies: ["Next.js", "React", "TypeScript", "Express", "PostgreSQL", "Socket.IO", "Tailwind CSS"],
     category: "Full Stack",
-    image: "/projects/blog-platform.jpg",
-    githubUrl: "https://github.com/bob2056/BLOG_APP-MERN_STACK-",
-    liveUrl: "",
-    featured: true,
-  },
-  {
-    _id: "p2",
-    title: "Interactive Web Novel Reader",
-    slug: "interactive-web-novel-reader",
-    shortDescription:
-      "Modern web reader application with offline reading capabilities, typography customization, and responsive layout.",
-    fullDescription:
-      "A high-performance digital library and web novel reader designed for immersive reading. Includes dark mode, customizable fonts and text sizes, reading progress persistence, and clean TypeScript architecture.",
-    technologies: ["React", "TypeScript", "Tailwind CSS", "Next.js"],
-    category: "Frontend",
-    image: "/projects/web-novel.jpg",
-    githubUrl: "https://github.com/bob2056/WEB_NOVELS",
+    image: "",
+    githubUrl: "https://github.com/bob2056/Ecommerce-simple-crud-app",
     liveUrl: "",
     featured: true,
   },
@@ -100,43 +102,6 @@ export const FALLBACK_PROJECTS: Project[] = [
     githubUrl: "https://github.com/bob2056/Data-visualization-case-2-",
     liveUrl: "",
     featured: true,
-  },
-  {
-    _id: "p4",
-    title: "AI/ML Sentiment Analysis & Neural Predictive Model",
-    slug: "ai-ml-sentiment-analysis-predictive-model",
-    shortDescription:
-      "Machine learning NLP classification and predictive analysis pipeline built with Python, Scikit-learn, and neural architectures.",
-    fullDescription:
-      "An end-to-end Machine Learning and Natural Language Processing project focusing on sentiment classification, text preprocessing, feature engineering, and neural network modeling. Evaluates model performance using precision-recall metrics, confusion matrices, and interactive inference visualization.",
-    technologies: [
-      "Python",
-      "Machine Learning",
-      "Scikit-learn",
-      "NLP",
-      "TensorFlow",
-      "NumPy",
-    ],
-    category: "AI/ML",
-    image: "/projects/data-viz.jpg",
-    githubUrl: "https://github.com/bob2056",
-    liveUrl: "",
-    featured: true,
-  },
-  {
-    _id: "p5",
-    title: "Cloud Infrastructure & Deployment Demo",
-    slug: "cloud-infrastructure-deployment-demo",
-    shortDescription:
-      "Hands-on cloud architecture deployment showcasing containerization, reverse proxying, and CI/CD pipelines.",
-    fullDescription:
-      "Cloud setup demonstrating container orchestration, Nginx reverse proxy configuration, environment variable management, and automated deployment pipelines.",
-    technologies: ["Docker", "Nginx", "Linux", "Cloud Hosting", "HTML/CSS"],
-    category: "Other",
-    image: "/projects/cloud-demo.jpg",
-    githubUrl: "https://github.com/bob2056/Cloud-Demo",
-    liveUrl: "",
-    featured: false,
   },
 ];
 
@@ -207,18 +172,11 @@ export const FALLBACK_SKILLS: Skill[] = [
 
   // Database
   {
-    name: "MongoDB",
-    category: "Database",
-    level: 88,
-    icon: "mongodb",
-    order: 1,
-  },
-  {
     name: "SQL / PostgreSQL",
     category: "Database",
     level: 82,
     icon: "postgresql",
-    order: 2,
+    order: 1,
   },
 
   // Programming
@@ -292,17 +250,17 @@ export const FALLBACK_SKILLS: Skill[] = [
 export const FALLBACK_REPOS: GitHubRepo[] = [
   {
     id: 101,
-    name: "BLOG_APP-MERN_STACK-",
-    fullName: "bob2056/BLOG_APP-MERN_STACK-",
+    name: "BLOG_APP-PERN_STACK-",
+    fullName: "bob2056/BLOG_APP-PERN_STACK-",
     description:
-      "Full-stack MERN blogging application with TypeScript, authentication, and REST APIs.",
-    htmlUrl: "https://github.com/bob2056/BLOG_APP-MERN_STACK-",
+      "Full-stack PERN blogging application with TypeScript, authentication, and REST APIs.",
+    htmlUrl: "https://github.com/bob2056/BLOG_APP-PERN_STACK-",
     language: "TypeScript",
     stars: 1,
     forks: 0,
     updatedAt: new Date().toISOString(),
     homepage: null,
-    topics: ["mern", "react", "nodejs", "typescript", "mongodb"],
+    topics: ["pern", "react", "nodejs", "typescript", "postgresql"],
     fork: false,
   },
   {

@@ -1,7 +1,8 @@
 import { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
 import { validationResult } from "express-validator";
-import { Admin } from "../models/Admin";
+import bcrypt from "bcryptjs";
+import { findAdminForLogin } from "../models/Admin";
 import { AuthRequest } from "../middleware/auth.middleware";
 import { getJwtSecret } from "../config/jwt";
 
@@ -30,9 +31,7 @@ export const login = async (
 
     const { email, password } = req.body;
 
-    const admin = await Admin.findOne({
-      email: email.toLowerCase().trim(),
-    }).select("+password");
+    const admin = await findAdminForLogin(email.toLowerCase().trim());
 
     if (!admin) {
       res.status(401).json({
@@ -42,7 +41,7 @@ export const login = async (
       return;
     }
 
-    const isMatch = await admin.comparePassword(password);
+    const isMatch = await bcrypt.compare(password, admin.password);
     if (!isMatch) {
       res.status(401).json({
         success: false,
@@ -51,7 +50,7 @@ export const login = async (
       return;
     }
 
-    const token = generateToken(admin._id.toString(), admin.email, admin.role);
+    const token = generateToken(String(admin._id), admin.email, admin.role);
 
     res.status(200).json({
       success: true,

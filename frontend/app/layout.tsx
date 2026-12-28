@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import { CommandPalette } from '@/components/CommandPalette';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -12,11 +13,14 @@ const inter = Inter({
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  variable: '--font-mono',
+  variable: '--font-jetbrains',
   display: 'swap',
 });
 
+const SITE_URL = 'https://portfolio-bibhav-pokharel.vercel.app';
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: 'Bibhav Pokharel | Full-Stack Developer & Advanced Computing Student',
   description:
     'Personal portfolio of Bibhav Pokharel, MSc Advanced Computing student at Keele University / British College & BSc CSIT graduate. Aspiring software developer and full-stack engineer.',
@@ -31,8 +35,8 @@ export const metadata: Metadata = {
     'Next.js',
     'Node.js',
     'Express',
-    'MongoDB',
-    'MERN Stack',
+    'PostgreSQL',
+    'PERN Stack',
     'TypeScript',
     'AI / ML',
     'Machine Learning',
@@ -42,14 +46,15 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://bibhavpokharel.com',
+    url: SITE_URL,
     title: 'Bibhav Pokharel | Full-Stack Developer & Advanced Computing Student',
     description:
       'Explore projects, skills, education, and GitHub repositories of Bibhav Pokharel.',
     siteName: 'Bibhav Pokharel Portfolio',
+    images: [{ url: '/profile.jpg', alt: 'Bibhav Pokharel' }],
   },
   twitter: {
-    card: 'summary_large_image',
+    card: 'summary',
     title: 'Bibhav Pokharel | Full-Stack Developer',
     description:
       'MSc Advanced Computing student & aspiring software developer.',
@@ -62,7 +67,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark scroll-smooth">
+    <html lang="en" className="dark scroll-smooth" data-scroll-behavior="smooth">
       <body
         className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 selection:bg-indigo-500 selection:text-white transition-colors duration-200`}
       >
@@ -70,6 +75,7 @@ export default function RootLayout({
           <Navbar />
           <main className="flex-grow">{children}</main>
           <Footer />
+          <CommandPalette />
         </div>
       </body>
     </html>

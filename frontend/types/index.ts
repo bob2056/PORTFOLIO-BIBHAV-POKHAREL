@@ -26,6 +26,8 @@ export interface Project {
   slug: string;
   shortDescription: string;
   fullDescription: string;
+  problem?: string;
+  tradeoff?: string;
   technologies: string[];
   category: ProjectCategory;
   image: string;

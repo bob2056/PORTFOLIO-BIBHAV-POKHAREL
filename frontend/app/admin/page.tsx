@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useEffectEvent } from "react";
 import {
-  Lock,
   User,
   FolderGit2,
   Cpu,
@@ -14,14 +13,12 @@ import {
   Save,
   CheckCircle,
   AlertCircle,
-  Upload,
   RefreshCw,
-  ExternalLink,
   Shield,
-  Eye,
   Check,
 } from "lucide-react";
 import api from "@/lib/axios";
+import { AdminOverview } from "@/components/AdminOverview";
 import {
   Profile,
   Project,
@@ -39,7 +36,6 @@ import {
 
 export default function AdminPage() {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
-  const [token, setToken] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<
     "profile" | "projects" | "skills" | "messages"
   >("profile");
@@ -54,11 +50,10 @@ export default function AdminPage() {
   const [profile, setProfile] = useState<Profile>(FALLBACK_PROFILE);
   const [profileSaving, setProfileSaving] = useState(false);
   const [profileImageFile, setProfileImageFile] = useState<File | null>(null);
-  const [profileFeedback, setProfileFeedback] = useState<string | null>(null);
 
   // Projects state
   const [projects, setProjects] = useState<Project[]>([]);
-  const [projectsLoading, setProjectsLoading] = useState(false);
+  const [projectSaving, setProjectSaving] = useState(false);
   const [isEditingProject, setIsEditingProject] = useState<boolean>(false);
   const [projectForm, setProjectForm] = useState<{
     _id?: string;
@@ -66,6 +61,8 @@ export default function AdminPage() {
     category: ProjectCategory;
     shortDescription: string;
     fullDescription: string;
+    problem: string;
+    tradeoff: string;
     technologies: string;
     githubUrl: string;
     liveUrl: string;
@@ -76,6 +73,8 @@ export default function AdminPage() {
     category: "Full Stack",
     shortDescription: "",
     fullDescription: "",
+    problem: "",
+    tradeoff: "",
     technologies: "",
     githubUrl: "",
     liveUrl: "",
@@ -85,6 +84,7 @@ export default function AdminPage() {
 
   // Skills state
   const [skills, setSkills] = useState<Skill[]>([]);
+  const [skillSaving, setSkillSaving] = useState(false);
   const [skillForm, setSkillForm] = useState<{
     _id?: string;
     name: string;
@@ -102,7 +102,6 @@ export default function AdminPage() {
 
   // Contact messages state
   const [messages, setMessages] = useState<ContactMessage[]>([]);
-  const [messagesLoading, setMessagesLoading] = useState(false);
 
   // Feedback notifications
   const [alert, setAlert] = useState<{
@@ -115,29 +114,6 @@ export default function AdminPage() {
     setTimeout(() => setAlert(null), 5000);
   };
 
-  // Check existing token on mount
-  useEffect(() => {
-    const storedToken = localStorage.getItem("bibhav_admin_token");
-    if (storedToken) {
-      setToken(storedToken);
-      verifyToken(storedToken);
-    }
-  }, []);
-
-  const verifyToken = async (jwtToken: string) => {
-    try {
-      const res = await api.get("/auth/me");
-      if (res.data?.success) {
-        setIsAuthenticated(true);
-        loadAdminData();
-      } else {
-        handleLogout();
-      }
-    } catch {
-      handleLogout();
-    }
-  };
-
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoginLoading(true);
@@ -148,7 +124,6 @@ export default function AdminPage() {
       if (res.data?.success && res.data.token) {
         const receivedToken = res.data.token;
         localStorage.setItem("bibhav_admin_token", receivedToken);
-        setToken(receivedToken);
         setIsAuthenticated(true);
         showAlert("success", "Logged in successfully as Administrator.");
         loadAdminData();
@@ -170,7 +145,6 @@ export default function AdminPage() {
 
   const handleLogout = () => {
     localStorage.removeItem("bibhav_admin_token");
-    setToken(null);
     setIsAuthenticated(false);
   };
 
@@ -189,14 +163,13 @@ export default function AdminPage() {
         setProfile(res.data.data);
       }
     } catch {
-      // Use current profile
+      showAlert("error", "Could not load the saved profile. Showing defaults.");
     }
   };
 
   const handleProfileSave = async (e: React.FormEvent) => {
     e.preventDefault();
     setProfileSaving(true);
-    setProfileFeedback(null);
 
     try {
       // If there's an image file, use FormData
@@ -237,7 +210,6 @@ export default function AdminPage() {
 
   // Projects API
   const loadProjects = async () => {
-    setProjectsLoading(true);
     try {
       const res = await api.get("/projects");
       if (res.data?.success && Array.isArray(res.data.data)) {
@@ -245,13 +217,12 @@ export default function AdminPage() {
       }
     } catch {
       setProjects(FALLBACK_PROJECTS);
-    } finally {
-      setProjectsLoading(false);
     }
   };
 
   const handleProjectSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setProjectSaving(true);
     const payload = {
       ...projectForm,
       technologies: projectForm.technologies
@@ -279,6 +250,8 @@ export default function AdminPage() {
     } catch (err: unknown) {
       const errorObj = err as { message?: string };
       showAlert("error", errorObj.message || "Failed to save project.");
+    } finally {
+      setProjectSaving(false);
     }
   };
 
@@ -290,6 +263,8 @@ export default function AdminPage() {
       category: p.category,
       shortDescription: p.shortDescription,
       fullDescription: p.fullDescription,
+      problem: p.problem || "",
+      tradeoff: p.tradeoff || "",
       technologies: p.technologies.join(", "),
       githubUrl: p.githubUrl || "",
       liveUrl: p.liveUrl || "",
@@ -320,6 +295,8 @@ export default function AdminPage() {
       category: "Full Stack",
       shortDescription: "",
       fullDescription: "",
+      problem: "",
+      tradeoff: "",
       technologies: "",
       githubUrl: "",
       liveUrl: "",
@@ -342,6 +319,7 @@ export default function AdminPage() {
 
   const handleSkillSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSkillSaving(true);
     try {
       if (skillForm._id) {
         const res = await api.put(`/skills/${skillForm._id}`, skillForm);
@@ -361,6 +339,8 @@ export default function AdminPage() {
     } catch (err: unknown) {
       const errorObj = err as { message?: string };
       showAlert("error", errorObj.message || "Failed to save skill.");
+    } finally {
+      setSkillSaving(false);
     }
   };
 
@@ -390,16 +370,13 @@ export default function AdminPage() {
 
   // Messages API
   const loadMessages = async () => {
-    setMessagesLoading(true);
     try {
       const res = await api.get("/contact");
       if (res.data?.success && Array.isArray(res.data.data)) {
         setMessages(res.data.data);
       }
     } catch {
-      // offline
-    } finally {
-      setMessagesLoading(false);
+      showAlert("error", "Could not load contact messages.");
     }
   };
 
@@ -431,13 +408,32 @@ export default function AdminPage() {
     }
   };
 
+  // Check existing token on mount
+  const applySession = useEffectEvent((isValid: boolean) => {
+    if (isValid) {
+      setIsAuthenticated(true);
+      loadAdminData();
+    } else {
+      handleLogout();
+    }
+  });
+
+  useEffect(() => {
+    if (!localStorage.getItem("bibhav_admin_token")) return;
+
+    api
+      .get("/auth/me")
+      .then((res) => applySession(Boolean(res.data?.success)))
+      .catch(() => applySession(false));
+  }, []);
+
   // If NOT Authenticated: Show Login View
   if (!isAuthenticated) {
     return (
       <div className="py-20 md:py-32 flex items-center justify-center px-4">
-        <div className="w-full max-w-md p-8 sm:p-10 rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/70 backdrop-blur-md shadow-2xl space-y-6">
+        <div className="w-full max-w-md p-8 sm:p-10 rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/70 space-y-6">
           <div className="text-center space-y-2">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-500 to-indigo-600 flex items-center justify-center text-white mx-auto shadow-md shadow-indigo-500/20">
+            <div className="w-12 h-12 rounded-2xl bg-indigo-600 dark:bg-cyan-500 text-white dark:text-slate-950 flex items-center justify-center mx-auto">
               <Shield className="w-6 h-6" />
             </div>
             <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
@@ -458,10 +454,11 @@ export default function AdminPage() {
 
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+              <label htmlFor="login-email" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                 Admin Email
               </label>
               <input
+                id="login-email"
                 type="email"
                 required
                 value={email}
@@ -471,10 +468,11 @@ export default function AdminPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+              <label htmlFor="login-password" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                 Password
               </label>
               <input
+                id="login-password"
                 type="password"
                 required
                 value={password}
@@ -486,7 +484,7 @@ export default function AdminPage() {
             <button
               type="submit"
               disabled={loginLoading}
-              className="w-full py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-cyan-500 dark:to-indigo-500 text-white dark:text-slate-950 hover:opacity-95 transition-opacity shadow-md disabled:opacity-50 cursor-pointer"
+              className="w-full py-3 rounded-xl font-semibold text-sm bg-indigo-600 dark:bg-cyan-500 text-white dark:text-slate-950 hover:opacity-95 transition-opacity disabled:opacity-50 cursor-pointer"
             >
               {loginLoading ? "Authenticating..." : "Sign In as Admin"}
             </button>
@@ -579,7 +577,7 @@ export default function AdminPage() {
                 onClick={() => setActiveTab(tab.id as typeof activeTab)}
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 border ${
                   isActive
-                    ? "bg-indigo-600 text-white border-indigo-600 dark:bg-cyan-500 dark:text-slate-950 dark:border-cyan-500 shadow-md"
+                    ? "bg-indigo-600 text-white border-indigo-600 dark:bg-cyan-500 dark:text-slate-950 dark:border-cyan-500"
                     : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:text-slate-900 dark:hover:text-white"
                 }`}
               >
@@ -590,9 +588,17 @@ export default function AdminPage() {
           })}
         </div>
 
+        <AdminOverview
+          projects={projects}
+          skills={skills}
+          messages={messages}
+          activeTab={activeTab}
+          onSelect={setActiveTab}
+        />
+
         {/* TAB 1: PROFILE */}
         {activeTab === "profile" && (
-          <div className="p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/70 backdrop-blur-sm max-w-4xl space-y-6">
+          <div className="p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/70 max-w-4xl space-y-6">
             <h2 className="text-xl font-bold text-slate-900 dark:text-white">
               Edit Professional Profile
             </h2>
@@ -600,10 +606,11 @@ export default function AdminPage() {
             <form onSubmit={handleProfileSave} className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label htmlFor="profile-name" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                     Full Name
                   </label>
                   <input
+                    id="profile-name"
                     type="text"
                     required
                     value={profile.fullName}
@@ -615,10 +622,11 @@ export default function AdminPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label htmlFor="profile-title" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                     Professional Title
                   </label>
                   <input
+                    id="profile-title"
                     type="text"
                     required
                     value={profile.professionalTitle}
@@ -634,10 +642,11 @@ export default function AdminPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                <label htmlFor="profile-intro" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                   Short Introduction
                 </label>
                 <textarea
+                  id="profile-intro"
                   rows={2}
                   required
                   value={profile.shortIntro}
@@ -649,10 +658,11 @@ export default function AdminPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                <label htmlFor="profile-about" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                   About Description
                 </label>
                 <textarea
+                  id="profile-about"
                   rows={4}
                   required
                   value={profile.aboutDescription}
@@ -665,10 +675,11 @@ export default function AdminPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
                 <div>
-                  <label className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label htmlFor="profile-email" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                     Email
                   </label>
                   <input
+                    id="profile-email"
                     type="email"
                     required
                     value={profile.email}
@@ -680,10 +691,11 @@ export default function AdminPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label htmlFor="profile-phone" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                     Phone Placeholder
                   </label>
                   <input
+                    id="profile-phone"
                     type="text"
                     value={profile.phone}
                     onChange={(e) =>
@@ -694,10 +706,11 @@ export default function AdminPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label htmlFor="profile-location" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                     Location
                   </label>
                   <input
+                    id="profile-location"
                     type="text"
                     value={profile.location}
                     onChange={(e) =>
@@ -710,10 +723,11 @@ export default function AdminPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label htmlFor="profile-github" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                     GitHub URL
                   </label>
                   <input
+                    id="profile-github"
                     type="url"
                     value={profile.githubUrl}
                     onChange={(e) =>
@@ -724,10 +738,11 @@ export default function AdminPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label htmlFor="profile-linkedin" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                     LinkedIn URL
                   </label>
                   <input
+                    id="profile-linkedin"
                     type="url"
                     value={profile.linkedinUrl}
                     onChange={(e) =>
@@ -740,11 +755,31 @@ export default function AdminPage() {
 
               {/* Upload Profile Image via Multer */}
               <div>
-                <label className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                <label htmlFor="profile-cv" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                  CV Link
+                </label>
+                <input
+                  id="profile-cv"
+                  type="url"
+                  placeholder="https://drive.google.com/..."
+                  value={profile.cvUrl.startsWith("[ADD") ? "" : profile.cvUrl}
+                  onChange={(e) =>
+                    setProfile({ ...profile, cvUrl: e.target.value })
+                  }
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-sm"
+                />
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                  Adds a Download CV button to your home page. Leave empty to hide it.
+                </p>
+              </div>
+
+              <div>
+                <label htmlFor="profile-photo" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                   Upload Profile Photo (Multer endpoint)
                 </label>
                 <div className="flex items-center gap-4">
                   <input
+                    id="profile-photo"
                     type="file"
                     accept="image/png, image/jpeg, image/jpg, image/webp"
                     onChange={(e) =>
@@ -763,7 +798,7 @@ export default function AdminPage() {
               <button
                 type="submit"
                 disabled={profileSaving}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm bg-indigo-600 dark:bg-cyan-500 text-white dark:text-slate-950 hover:opacity-90 shadow-md cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm bg-indigo-600 dark:bg-cyan-500 text-white dark:text-slate-950 hover:opacity-90 cursor-pointer"
               >
                 <Save className="w-4 h-4" />
                 <span>
@@ -780,7 +815,7 @@ export default function AdminPage() {
         {activeTab === "projects" && (
           <div className="space-y-8">
             {/* Form */}
-            <div className="p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/70 backdrop-blur-sm max-w-4xl space-y-6">
+            <div className="p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/70 max-w-4xl space-y-6">
               <div className="flex items-center justify-between">
                 <h2 className="text-xl font-bold text-slate-900 dark:text-white">
                   {isEditingProject ? "Edit Project" : "Add New Project"}
@@ -798,10 +833,11 @@ export default function AdminPage() {
               <form onSubmit={handleProjectSubmit} className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                    <label htmlFor="project-title" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                       Project Title *
                     </label>
                     <input
+                      id="project-title"
                       type="text"
                       required
                       value={projectForm.title}
@@ -811,16 +847,17 @@ export default function AdminPage() {
                           title: e.target.value,
                         })
                       }
-                      placeholder="Full-Stack MERN Blog Platform"
+                      placeholder="Full-Stack PERN Blog Platform"
                       className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-sm"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                    <label htmlFor="project-category" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                       Category *
                     </label>
                     <select
+                      id="project-category"
                       value={projectForm.category}
                       onChange={(e) =>
                         setProjectForm({
@@ -840,10 +877,11 @@ export default function AdminPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label htmlFor="project-short" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                     Short Description *
                   </label>
                   <input
+                    id="project-short"
                     type="text"
                     required
                     value={projectForm.shortDescription}
@@ -859,10 +897,11 @@ export default function AdminPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label htmlFor="project-full" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                     Full Description & Architecture *
                   </label>
                   <textarea
+                    id="project-full"
                     rows={4}
                     required
                     value={projectForm.fullDescription}
@@ -878,10 +917,41 @@ export default function AdminPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label htmlFor="project-problem" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                    Problem it solves
+                  </label>
+                  <textarea
+                    id="project-problem"
+                    rows={2}
+                    value={projectForm.problem}
+                    onChange={(e) =>
+                      setProjectForm({ ...projectForm, problem: e.target.value })
+                    }
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-sm"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="project-tradeoff" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                    Key trade-off or result
+                  </label>
+                  <textarea
+                    id="project-tradeoff"
+                    rows={2}
+                    value={projectForm.tradeoff}
+                    onChange={(e) =>
+                      setProjectForm({ ...projectForm, tradeoff: e.target.value })
+                    }
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-sm"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="project-tech" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                     Technologies (comma separated) *
                   </label>
                   <input
+                    id="project-tech"
                     type="text"
                     required
                     value={projectForm.technologies}
@@ -891,17 +961,18 @@ export default function AdminPage() {
                         technologies: e.target.value,
                       })
                     }
-                    placeholder="React, TypeScript, Node.js, Express, MongoDB, Tailwind CSS"
+                    placeholder="React, TypeScript, Node.js, Express, PostgreSQL, Tailwind CSS"
                     className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-sm"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                    <label htmlFor="project-github" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                       GitHub URL
                     </label>
                     <input
+                      id="project-github"
                       type="url"
                       value={projectForm.githubUrl}
                       onChange={(e) =>
@@ -916,10 +987,11 @@ export default function AdminPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                    <label htmlFor="project-live" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                       Live Demo URL
                     </label>
                     <input
+                      id="project-live"
                       type="url"
                       value={projectForm.liveUrl}
                       onChange={(e) =>
@@ -957,7 +1029,8 @@ export default function AdminPage() {
 
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm bg-indigo-600 dark:bg-cyan-500 text-white dark:text-slate-950 hover:opacity-90 shadow-md cursor-pointer"
+                  disabled={projectSaving}
+                  className="disabled:opacity-50 inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm bg-indigo-600 dark:bg-cyan-500 text-white dark:text-slate-950 hover:opacity-90 cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   <span>
@@ -1026,7 +1099,7 @@ export default function AdminPage() {
         {/* TAB 3: SKILLS */}
         {activeTab === "skills" && (
           <div className="space-y-8">
-            <div className="p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/70 backdrop-blur-sm max-w-2xl space-y-6">
+            <div className="p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/70 max-w-2xl space-y-6">
               <h2 className="text-xl font-bold text-slate-900 dark:text-white">
                 {skillForm._id ? "Edit Skill" : "Add New Skill"}
               </h2>
@@ -1034,10 +1107,11 @@ export default function AdminPage() {
               <form onSubmit={handleSkillSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                    <label htmlFor="skill-name" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                       Skill Name *
                     </label>
                     <input
+                      id="skill-name"
                       type="text"
                       required
                       value={skillForm.name}
@@ -1050,10 +1124,11 @@ export default function AdminPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                    <label htmlFor="skill-category" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                       Category *
                     </label>
                     <select
+                      id="skill-category"
                       value={skillForm.category}
                       onChange={(e) =>
                         setSkillForm({
@@ -1078,11 +1153,12 @@ export default function AdminPage() {
 
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className="text-xs font-mono font-medium text-slate-700 dark:text-slate-300">
+                    <label htmlFor="skill-level" className="text-xs font-mono font-medium text-slate-700 dark:text-slate-300">
                       Proficiency Level ({skillForm.level}%)
                     </label>
                   </div>
                   <input
+                    id="skill-level"
                     type="range"
                     min="10"
                     max="100"
@@ -1099,7 +1175,8 @@ export default function AdminPage() {
 
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-xs bg-indigo-600 dark:bg-cyan-500 text-white dark:text-slate-950 hover:opacity-90 shadow-md cursor-pointer"
+                  disabled={skillSaving}
+                  className="disabled:opacity-50 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-xs bg-indigo-600 dark:bg-cyan-500 text-white dark:text-slate-950 hover:opacity-90 cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>{skillForm._id ? "Update Skill" : "Add Skill"}</span>

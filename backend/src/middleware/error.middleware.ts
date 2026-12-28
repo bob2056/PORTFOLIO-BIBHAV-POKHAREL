@@ -9,14 +9,22 @@ export const notFound = (req: Request, res: Response, _next: NextFunction): void
   });
 };
 
+interface AppError extends Error {
+  status?: number;
+  code?: string;
+  column?: string;
+  constraint?: string;
+}
+
 // Global Error Handler
 export const errorHandler = (
-  err: any,
+  err: AppError,
   _req: Request,
   res: Response,
   _next: NextFunction
 ): void => {
-  let statusCode = res.statusCode === 200 ? 500 : res.statusCode;
+  // err.status is set by body-parser (400/413) and the upload file filter
+  let statusCode = err.status ?? (res.statusCode === 200 ? 500 : res.statusCode);
   let message = err.message || 'Internal Server Error';
 
   // Handle Multer errors
@@ -29,31 +37,31 @@ export const errorHandler = (
     }
   }
 
-  // Handle Mongoose Bad ObjectId (CastError)
-  if (err.name === 'CastError') {
+  // PostgreSQL error codes: https://www.postgresql.org/docs/current/errcodes-appendix.html
+  if (err.code === '22P02' && message.includes('uuid')) {
     statusCode = 404;
     message = 'Resource not found. Invalid ID format.';
-  }
-
-  // Handle Mongoose Duplicate Key Error (11000)
-  if (err.code === 11000) {
+  } else if (err.code === '23505') {
     statusCode = 400;
-    const field = Object.keys(err.keyValue || {})[0] || 'field';
-    message = `Duplicate value entered for ${field}. It must be unique.`;
-  }
-
-  // Handle Mongoose Validation Error
-  if (err.name === 'ValidationError') {
+    message = `Duplicate value for ${err.constraint ?? 'a unique field'}. It must be unique.`;
+  } else if (err.code === '23502') {
     statusCode = 400;
-    message = Object.values(err.errors)
-      .map((item: any) => item.message)
-      .join(', ');
+    message = `${err.column ?? 'A required field'} is required.`;
+  } else if (err.code === '23514' || err.code?.startsWith('22')) {
+    statusCode = 400;
+    message = 'One of the values is not allowed.';
   }
 
   // Handle JWT errors
   if (err.name === 'JsonWebTokenError') {
     statusCode = 401;
     message = 'Invalid token. Authorization denied.';
+  }
+
+  // Don't expose internal error text to the public in production
+  if (statusCode >= 500 && process.env.NODE_ENV === 'production') {
+    console.error('[Error]', err.message);
+    message = 'Internal Server Error';
   }
 
   res.status(statusCode).json({

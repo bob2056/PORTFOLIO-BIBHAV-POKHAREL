@@ -2,6 +2,12 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* next/font exposes --font-inter and --font-jetbrains; map them onto Tailwind's font utilities */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
 @layer base {
   :root {
     --background: #f8fafc;
@@ -9,6 +15,7 @@
     --card: #ffffff;
     --card-foreground: #0f172a;
     --border: #e2e8f0;
+    --accent: #4f46e5;
   }
 
   .dark {
@@ -17,6 +24,7 @@
     --card: #0f172a;
     --card-foreground: #f8fafc;
     --border: #1e293b;
+    --accent: #22d3ee;
   }
 
   html {
@@ -28,8 +36,37 @@
     color: var(--foreground);
     min-height: 100vh;
     font-feature-settings: "rlig" 1, "calt" 1;
-    overflow-x: hidden;
   }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  a:active,
+  button:not(:disabled):active {
+    opacity: 0.75;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Faint engineering grid behind the hero */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at top, black, transparent 75%);
 }
 
 /* Custom subtle scrollbar */

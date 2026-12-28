@@ -15,20 +15,36 @@ export interface GitHubRepo {
   fork: boolean;
 }
 
+// Only the fields read from GitHub's REST response
+interface GitHubApiRepo {
+  id: number;
+  name: string;
+  full_name: string;
+  description: string | null;
+  html_url: string;
+  language: string | null;
+  stargazers_count: number;
+  forks_count: number;
+  updated_at: string;
+  homepage: string | null;
+  topics?: string[];
+  fork: boolean;
+}
+
 // Fallback repositories for offline resilience or rate-limiting
 const FALLBACK_REPOS: GitHubRepo[] = [
   {
     id: 101,
-    name: 'BLOG_APP-MERN_STACK-',
-    fullName: 'bob2056/BLOG_APP-MERN_STACK-',
-    description: 'Full-stack MERN blogging application with TypeScript, authentication, and REST APIs.',
-    htmlUrl: 'https://github.com/bob2056/BLOG_APP-MERN_STACK-',
+    name: 'BLOG_APP-PERN_STACK-',
+    fullName: 'bob2056/BLOG_APP-PERN_STACK-',
+    description: 'Full-stack PERN blogging application with TypeScript, authentication, and REST APIs.',
+    htmlUrl: 'https://github.com/bob2056/BLOG_APP-PERN_STACK-',
     language: 'TypeScript',
     stars: 1,
     forks: 0,
     updatedAt: new Date().toISOString(),
     homepage: null,
-    topics: ['mern', 'react', 'nodejs', 'typescript', 'mongodb'],
+    topics: ['pern', 'react', 'nodejs', 'typescript', 'postgresql'],
     fork: false,
   },
   {
@@ -103,7 +119,7 @@ export class GitHubService {
         headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN.trim()}`;
       }
 
-      const response = await axios.get(
+      const response = await axios.get<GitHubApiRepo[]>(
         `https://api.github.com/users/${this.username}/repos?sort=updated&per_page=100`,
         { headers, timeout: 8000 }
       );
@@ -113,8 +129,8 @@ export class GitHubService {
       }
 
       let repos: GitHubRepo[] = response.data
-        .filter((r: any) => !r.fork)
-        .map((r: any) => ({
+        .filter((r) => !r.fork)
+        .map((r) => ({
           id: r.id,
           name: r.name,
           fullName: r.full_name,

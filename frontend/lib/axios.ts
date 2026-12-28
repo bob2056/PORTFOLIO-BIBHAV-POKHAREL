@@ -33,13 +33,6 @@ api.interceptors.response.use(
       error.message ||
       "An unexpected error occurred";
 
-    // Automatically clear token if unauthorized
-    if (error.response?.status === 401 && typeof window !== "undefined") {
-      if (window.location.pathname.startsWith("/admin")) {
-        // Keep or handle in admin component
-      }
-    }
-
     return Promise.reject({
       status: error.response?.status || 500,
       message,

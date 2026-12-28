@@ -40,11 +40,10 @@ const fileFilter = (
   if (allowedMimeTypes.includes(file.mimetype) && allowedExtensions.includes(fileExt)) {
     cb(null, true);
   } else {
-    cb(
-      new Error(
-        'Invalid file type. Only JPG, JPEG, PNG, and WEBP image files are permitted.'
-      )
+    const error = new Error(
+      'Invalid file type. Only JPG, JPEG, PNG, and WEBP image files are permitted.'
     );
+    cb(Object.assign(error, { status: 400 }));
   }
 };
 

@@ -2,7 +2,7 @@
 
 A modern, professional, high-performance **full-stack personal developer portfolio** built for **Bibhav Pokharel**, an MSc Advanced Computing student at Keele University / British College and BSc CSIT graduate.
 
-This application showcases production-grade full-stack MERN web applications, applied AI / Machine Learning pipelines, technical skill proficiencies across 7 categories, academic credentials, live GitHub synchronization (`bob2056`), a working contact system with database storage, and a password-protected administrative management portal with JWT authentication and Multer multipart image uploads.
+This application showcases production-grade full-stack PERN web applications, applied AI / Machine Learning pipelines, technical skill proficiencies across 7 categories, academic credentials, live GitHub synchronization (`bob2056`), a working contact system with database storage, and a password-protected administrative management portal with JWT authentication and Multer multipart image uploads.
 
 ---
 
@@ -11,7 +11,7 @@ This application showcases production-grade full-stack MERN web applications, ap
 - **Modern Developer Aesthetic**: Sleek developer-first dark mode by default with light mode toggle, curated gradients, responsive typography (Inter & JetBrains Mono), and subtle micro-animations.
 - **Next.js App Router**: Built with the latest stable Next.js architecture, server-rendered components, dynamic routing (`/projects/[slug]`), and SEO metadata.
 - **RESTful TypeScript Backend**: Modular Node.js + Express + TypeScript service architecture with strict input validation, centralized error handling, and security hardening (`helmet`, `cors`, `morgan`).
-- **MongoDB & Mongoose**: Fully structured schemas with Mongoose models for Profile, Projects, Skills, Contact Messages, and Admins.
+- **PostgreSQL**: Tables for profile, projects, skills, contact messages and admins, with database constraints, created automatically on startup.
 - **Live GitHub Synchronization**: Backend service queries GitHub's REST API for user `bob2056` (`https://github.com/bob2056`), rendering live stars, forks, languages, and repo links with language filtering and resilient offline caching.
 - **Protected Admin Portal (`/admin`)**:
   - Secure JWT authentication (bcrypt password hashing, token expiration, HTTP authorization middleware).
@@ -20,7 +20,7 @@ This application showcases production-grade full-stack MERN web applications, ap
   - Projects CRUD: add new projects, update existing projects, or delete them.
   - Skills CRUD: manage skills with proficiency level sliders and category groupings.
   - Recruiter Inquiries Inbox: read incoming contact messages, mark as read, and delete messages.
-- **Zero-Flicker Fallbacks**: When backend or MongoDB is offline during initial startup, the frontend seamlessly renders complete, authentic default data for Bibhav without broken layouts or blank screens.
+- **Zero-Flicker Fallbacks**: When backend or PostgreSQL is offline during initial startup, the frontend seamlessly renders complete, authentic default data for Bibhav without broken layouts or blank screens.
 
 ---
 
@@ -41,7 +41,7 @@ This application showcases production-grade full-stack MERN web applications, ap
 - **Runtime**: Node.js
 - **Framework**: Express.js
 - **Language**: TypeScript
-- **Database**: MongoDB with Mongoose ODM
+- **Database**: PostgreSQL with node-postgres (`pg`)
 - **Security & Utility**: Helmet, CORS, Morgan, Dotenv
 - **Authentication**: JSON Web Tokens (`jsonwebtoken`) & `bcryptjs`
 - **File Uploads**: `multer` (with diskStorage, mimetype filter, and size restrictions)
@@ -76,7 +76,7 @@ bibhav-portfolio/
 │   │   ├── Projects.tsx          # Filterable project portfolio & search
 │   │   ├── ProjectCard.tsx       # Individual project card with action buttons
 │   │   ├── GitHubProjects.tsx    # Live repository viewer from GitHub API
-│   │   ├── Experience.tsx        # MERN & AI/ML engineering career timeline
+│   │   ├── Experience.tsx        # PERN & AI/ML engineering career timeline
 │   │   ├── Education.tsx         # MSc & BSc degree milestones
 │   │   ├── Contact.tsx           # Contact form with database integration
 │   │   └── ThemeToggle.tsx       # Light / Dark mode switcher
@@ -91,7 +91,7 @@ bibhav-portfolio/
 │
 ├── backend/                      # Express + TypeScript REST API
 │   ├── src/
-│   │   ├── config/               # Database connection (MongoDB)
+│   │   ├── config/               # PostgreSQL connection, schema and shared queries
 │   │   │   └── database.ts
 │   │   ├── controllers/          # Business logic handlers
 │   │   │   ├── auth.controller.ts
@@ -99,7 +99,7 @@ bibhav-portfolio/
 │   │   │   ├── project.controller.ts
 │   │   │   ├── skill.controller.ts
 │   │   │   └── contact.controller.ts
-│   │   ├── models/               # Mongoose data models
+│   │   ├── models/               # Data models
 │   │   │   ├── Admin.ts
 │   │   │   ├── Profile.ts
 │   │   │   ├── Project.ts
@@ -142,15 +142,15 @@ bibhav-portfolio/
 
 - **Node.js**: v18+ (tested on Node v26)
 - **pnpm**: `pnpm -v` (or install via `npm i -g pnpm`)
-- **MongoDB**: A local MongoDB instance (`mongodb://127.0.0.1:27017`) or a free [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) connection string.
+- **PostgreSQL** 13 or newer, local or hosted, with an empty database for the site.
 
 ---
 
 ### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/bob2056/bibhav-portfolio.git
-cd bibhav-portfolio
+git clone https://github.com/bob2056/PORTFOLIO-BIBHAV-POKHAREL.git
+cd PORTFOLIO-BIBHAV-POKHAREL
 ```
 
 ---
@@ -173,7 +173,7 @@ cd bibhav-portfolio
 
    ```env
    PORT=5000
-   MONGODB_URI=<your-local-or-Atlas-connection-string>
+   DATABASE_URL=postgresql://<user>:<password>@127.0.0.1:5432/bibhav_portfolio
    JWT_SECRET=<generate-a-long-random-secret>
    ADMIN_EMAIL=<your-admin-email>
    ADMIN_PASSWORD=<unique-password-at-least-12-characters>
@@ -298,11 +298,10 @@ The backend integrates directly with GitHub:
 
 Deploy the API first so its public URL is available to the frontend.
 
-### 1. Prepare MongoDB
+### 1. Prepare PostgreSQL
 
-1. Create a MongoDB Atlas cluster and database user.
-2. Configure Atlas Network Access to allow connections from your Render service. For a quick setup, Atlas can allow `0.0.0.0/0`; use a more restrictive allowlist when practical.
-3. Copy the Atlas connection string. Replace its placeholder username, password, and database name before adding it to Render.
+1. Create a PostgreSQL database, for example on Render, Neon or Supabase.
+2. Copy its connection string for Render. Use the internal URL if the database is on Render in the same region; an external connection may need `?sslmode=require`.
 
 ### 2. Deploy the Backend to Render
 
@@ -315,7 +314,7 @@ Deploy the API first so its public URL is available to the frontend.
    | Name                                                              | Value                                                                 |
    | :---------------------------------------------------------------- | :-------------------------------------------------------------------- |
    | `NODE_ENV`                                                        | `production`                                                          |
-   | `MONGODB_URI`                                                     | Your MongoDB Atlas connection string                                  |
+   | `DATABASE_URL`                                                    | Your PostgreSQL connection string                                     |
    | `JWT_SECRET`                                                      | A newly generated, long random secret                                 |
    | `ADMIN_EMAIL`, `ADMIN_PASSWORD`                                   | One-time credentials for the initial database seed                    |
    | `CLIENT_URL`                                                      | Your Vercel production URL, added after frontend deployment           |
@@ -336,7 +335,7 @@ Deploy the API first so its public URL is available to the frontend.
 
 ### 4. First Login and Uploaded Images
 
-The login endpoint never creates an admin account. To initialize an empty production database, run `pnpm seed` once with `MONGODB_URI`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` set privately. After seeding, remove `ADMIN_PASSWORD` from the hosting environment if it was added there. Existing admin accounts are not changed by seeding.
+The login endpoint never creates an admin account. To initialize an empty production database, run `pnpm seed` once with `DATABASE_URL`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` set privately. After seeding, remove `ADMIN_PASSWORD` from the hosting environment if it was added there. Existing admin accounts are not changed by seeding.
 
 Admin image uploads are stored in `backend/uploads`. Render's default filesystem is ephemeral, so uploaded images can disappear when the service is replaced or redeployed. Before relying on admin uploads, configure persistent storage mounted at the upload directory or move uploads to object storage such as S3 or Cloudinary.
 
@@ -351,7 +350,7 @@ Admin image uploads are stored in `backend/uploads`. Render's default filesystem
 ## 📋 Production Checklist
 
 - [x] TypeScript builds without errors on backend and frontend
-- [x] MongoDB models created with indexes and validation
+- [x] PostgreSQL tables created with constraints and validation
 - [x] Multer configured with file extension and 5MB size limit
 - [x] Security headers enabled via `helmet`
 - [x] CORS configured for production domain
@@ -372,4 +371,4 @@ Admin image uploads are stored in `backend/uploads`. Render's default filesystem
 - **Education**: MSc Advanced Computing (Keele University / British College) & BSc CSIT (Tribhuvan University)
 - **GitHub**: [@bob2056](https://github.com/bob2056)
 - **LinkedIn**: [Bibhav Pokharel](https://www.linkedin.com/in/bibhav-pokharel-47669a31a/)
-- **Portfolio**: [https://bibhavpokharel.com](https://bibhavpokharel.com)
+- **Portfolio**: [https://portfolio-bibhav-pokharel.vercel.app](https://portfolio-bibhav-pokharel.vercel.app)

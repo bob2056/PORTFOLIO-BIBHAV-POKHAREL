@@ -9,7 +9,7 @@ const PORT = process.env.PORT || 5000;
 
 getJwtSecret();
 
-// Connect to MongoDB
+// Connect to PostgreSQL
 connectDB();
 
 const server = app.listen(PORT, () => {
@@ -22,11 +22,17 @@ const server = app.listen(PORT, () => {
 });
 
 // Handle unhandled rejections
-process.on("unhandledRejection", (err: any) => {
-  console.error("[Server] Unhandled Rejection:", err?.message || err);
+process.on("unhandledRejection", (err: unknown) => {
+  console.error(
+    "[Server] Unhandled Rejection:",
+    err instanceof Error ? err.message : err,
+  );
 });
 
 // Handle uncaught exceptions
-process.on("uncaughtException", (err: any) => {
-  console.error("[Server] Uncaught Exception:", err?.message || err);
+process.on("uncaughtException", (err: unknown) => {
+  console.error(
+    "[Server] Uncaught Exception:",
+    err instanceof Error ? err.message : err,
+  );
 });

@@ -10,9 +10,10 @@ import {
   Linkedin,
   Terminal,
   Shield,
-  ExternalLink,
+  Search,
 } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
+import { OPEN_PALETTE_EVENT } from './CommandPalette';
 
 const navItems = [
   { label: 'Home', href: '/' },
@@ -22,6 +23,8 @@ const navItems = [
   { label: 'Experience', href: '/experience' },
   { label: 'Contact', href: '/contact' },
 ];
+
+const openPalette = () => window.dispatchEvent(new Event(OPEN_PALETTE_EVENT));
 
 export const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -36,10 +39,12 @@ export const Navbar: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close mobile drawer on route change
-  useEffect(() => {
+  // Close mobile drawer on route change (state adjusted during render, not in an effect)
+  const [lastPathname, setLastPathname] = useState(pathname);
+  if (lastPathname !== pathname) {
+    setLastPathname(pathname);
     setIsOpen(false);
-  }, [pathname]);
+  }
 
   return (
     <header
@@ -56,7 +61,7 @@ export const Navbar: React.FC = () => {
             href="/"
             className="group flex items-center space-x-2.5 text-slate-900 dark:text-white font-semibold text-lg tracking-tight"
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500 via-indigo-500 to-violet-500 flex items-center justify-center text-white shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform duration-200">
+            <div className="w-9 h-9 rounded-xl bg-indigo-600 dark:bg-cyan-500 text-white dark:text-slate-950 flex items-center justify-center">
               <Terminal className="w-5 h-5" />
             </div>
             <div className="flex flex-col">
@@ -70,7 +75,7 @@ export const Navbar: React.FC = () => {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center space-x-1 lg:space-x-2">
+          <nav className="hidden lg:flex items-center space-x-1">
             {navItems.map((item) => {
               const isActive =
                 item.href === '/'
@@ -81,7 +86,7 @@ export const Navbar: React.FC = () => {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 ${
+                  className={`inline-flex min-h-11 items-center px-3 rounded-lg text-sm font-medium transition-all duration-200 ${
                     isActive
                       ? 'text-indigo-600 dark:text-cyan-400 bg-indigo-50/80 dark:bg-cyan-950/40 font-semibold'
                       : 'text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-300 hover:bg-slate-100/60 dark:hover:bg-slate-800/60'
@@ -94,12 +99,22 @@ export const Navbar: React.FC = () => {
           </nav>
 
           {/* Action Icons: GitHub, LinkedIn, Theme, Admin */}
-          <div className="hidden md:flex items-center space-x-2.5">
+          <div className="hidden lg:flex items-center space-x-1">
+            <button
+              type="button"
+              onClick={openPalette}
+              aria-label="Open command palette"
+              title="Command palette (Ctrl+K / Cmd+K)"
+              className="inline-flex h-11 items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-800 px-3 text-xs font-mono text-slate-600 dark:text-slate-300 cursor-pointer"
+            >
+              <Search className="w-3.5 h-3.5" />
+              <span>Ctrl K</span>
+            </button>
             <a
               href="https://github.com/bob2056"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors"
               aria-label="GitHub Profile"
               title="GitHub - bob2056"
             >
@@ -110,7 +125,7 @@ export const Navbar: React.FC = () => {
               href="https://www.linkedin.com/in/bibhav-pokharel-47669a31a/"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-[#0077b5] dark:hover:text-[#38a3dd] hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-600 dark:text-slate-300 hover:text-[#0077b5] dark:hover:text-[#38a3dd] hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors"
               aria-label="LinkedIn Profile"
               title="LinkedIn Profile"
             >
@@ -123,21 +138,32 @@ export const Navbar: React.FC = () => {
 
             <Link
               href="/admin"
-              className="p-2 rounded-lg text-slate-400 dark:text-slate-500 hover:text-indigo-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors"
               title="Admin Portal"
+              aria-label="Admin Portal"
             >
               <Shield className="w-4 h-4" />
             </Link>
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="flex md:hidden items-center space-x-2">
+          <div className="flex lg:hidden items-center space-x-2">
+            <button
+              type="button"
+              onClick={openPalette}
+              aria-label="Open command palette"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-700 dark:text-slate-200 cursor-pointer"
+            >
+              <Search className="w-5 h-5" />
+            </button>
             <ThemeToggle />
             <button
               onClick={() => setIsOpen(!isOpen)}
               id="mobile-nav-toggle"
               aria-label="Toggle navigation menu"
-              className="p-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none"
+              aria-expanded={isOpen}
+              aria-controls="mobile-nav-drawer"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
             >
               {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -147,7 +173,7 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Drawer */}
       {isOpen && (
-        <div className="md:hidden border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl px-4 pt-3 pb-6 space-y-2 animate-in slide-in-from-top-3 duration-200">
+        <div id="mobile-nav-drawer" className="lg:hidden border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl px-4 pt-3 pb-6 space-y-2 animate-in slide-in-from-top-3 duration-200">
           <div className="flex flex-col space-y-1">
             {navItems.map((item) => {
               const isActive =
@@ -158,7 +184,8 @@ export const Navbar: React.FC = () => {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`px-3 py-2 rounded-lg text-base font-medium transition-colors ${
+                  onClick={() => setIsOpen(false)}
+                  className={`flex min-h-11 items-center px-3 rounded-lg text-base font-medium transition-colors ${
                     isActive
                       ? 'text-indigo-600 dark:text-cyan-400 bg-indigo-50 dark:bg-cyan-950/40 font-semibold'
                       : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/60'
@@ -176,7 +203,7 @@ export const Navbar: React.FC = () => {
                 href="https://github.com/bob2056"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center space-x-1.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
+                className="flex min-h-11 items-center space-x-1.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
               >
                 <Github className="w-4 h-4" />
                 <span>GitHub</span>
@@ -185,7 +212,7 @@ export const Navbar: React.FC = () => {
                 href="https://www.linkedin.com/in/bibhav-pokharel-47669a31a/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center space-x-1.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-[#0077b5]"
+                className="flex min-h-11 items-center space-x-1.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-[#0077b5]"
               >
                 <Linkedin className="w-4 h-4" />
                 <span>LinkedIn</span>
@@ -194,7 +221,7 @@ export const Navbar: React.FC = () => {
 
             <Link
               href="/admin"
-              className="flex items-center space-x-1 text-xs text-slate-400 hover:text-indigo-600 dark:hover:text-cyan-400"
+              className="flex min-h-11 items-center space-x-1 text-xs text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-cyan-400"
             >
               <Shield className="w-3.5 h-3.5" />
               <span>Admin</span>

@@ -17,6 +17,11 @@ import { notFound, errorHandler } from "./middleware/error.middleware";
 
 const app: Application = express();
 
+// Behind the host's proxy in production, so req.ip is the visitor (used by rate limiting)
+if (process.env.NODE_ENV === "production") {
+  app.set("trust proxy", 1);
+}
+
 // Security and utility middleware
 app.use(
   helmet({
@@ -36,8 +41,8 @@ if (process.env.NODE_ENV !== "test") {
   app.use(morgan("dev"));
 }
 
-app.use(express.json({ limit: "10mb" }));
-app.use(express.urlencoded({ extended: true, limit: "10mb" }));
+app.use(express.json({ limit: "100kb" }));
+app.use(express.urlencoded({ extended: true, limit: "100kb" }));
 
 // Static files for uploaded images
 const uploadsPath = path.resolve(__dirname, "../uploads");

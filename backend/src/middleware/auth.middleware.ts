@@ -35,7 +35,7 @@ export const authenticate = async (
     const token = authHeader.split(" ")[1];
     const decoded = jwt.verify(token, getJwtSecret()) as JwtPayload;
 
-    const admin = await Admin.findById(decoded.id).select("-password");
+    const admin = await Admin.findById(decoded.id);
     if (!admin) {
       res.status(401).json({
         success: false,
@@ -45,7 +45,7 @@ export const authenticate = async (
     }
 
     req.user = {
-      id: admin._id.toString(),
+      id: String(admin._id),
       email: admin.email,
       role: admin.role,
     };

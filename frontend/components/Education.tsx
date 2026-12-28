@@ -1,9 +1,7 @@
-'use client';
-
 import React from 'react';
-import { GraduationCap, Calendar, MapPin, Award, BookOpen, CheckCircle } from 'lucide-react';
+import { GraduationCap, MapPin, BookOpen, CheckCircle } from 'lucide-react';
 
-export const Education: React.FC = () => {
+export const Education: React.FC<{ compact?: boolean }> = ({ compact = false }) => {
   const educationItems = [
     {
       degree: 'MSc Advanced Computing',
@@ -37,12 +35,29 @@ export const Education: React.FC = () => {
     },
   ];
 
+  if (compact) {
+    return (
+      <div id="education" className="min-w-0">
+        <h2 className="mb-6 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">Education</h2>
+        <div className="space-y-7">
+          {educationItems.map((item) => (
+            <div key={item.degree} className="border-l-2 border-indigo-500 dark:border-cyan-500 pl-4">
+              <p className="font-mono text-xs text-slate-500 dark:text-slate-400">{item.period}</p>
+              <h3 className="mt-1 text-lg font-bold text-slate-900 dark:text-white">{item.degree}</h3>
+              <p className="text-sm text-indigo-600 dark:text-cyan-400">{item.institution}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <section id="education" className="py-20 md:py-28 bg-slate-50/50 dark:bg-slate-900/30 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-mono font-medium tracking-wider uppercase">
+          <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-cyan-400 text-xs font-mono font-medium tracking-wider uppercase">
             <GraduationCap className="w-3.5 h-3.5" />
             <span>Academic Background</span>
           </div>
@@ -59,11 +74,11 @@ export const Education: React.FC = () => {
           {educationItems.map((item, index) => (
             <div
               key={index}
-              className="group relative p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/70 backdrop-blur-sm transition-all duration-300 hover:border-indigo-400/50 dark:hover:border-cyan-500/40 hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between"
+              className="group relative p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/70 transition-all duration-300 hover:border-indigo-400/50 dark:hover:border-cyan-500/40 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-start justify-between gap-4 mb-4">
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-500 to-violet-500 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
+                  <div className="w-12 h-12 rounded-2xl bg-indigo-600 dark:bg-cyan-500 text-white dark:text-slate-950 flex items-center justify-center">
                     <GraduationCap className="w-6 h-6" />
                   </div>
                   <span className="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-cyan-400 border border-indigo-200 dark:border-indigo-800">
@@ -95,7 +110,7 @@ export const Education: React.FC = () => {
                 <ul className="space-y-2">
                   {item.highlights.map((h, i) => (
                     <li
-                      key={i}
+                      key={(i)}
                       className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 flex items-center gap-2"
                     >
                       <CheckCircle className="w-4 h-4 text-emerald-500 shrink-0" />

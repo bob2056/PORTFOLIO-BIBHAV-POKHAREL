@@ -1,53 +1,20 @@
-import mongoose, { Document, Schema } from 'mongoose';
 import bcrypt from 'bcryptjs';
+import { table, Row } from '../config/table';
 
-export interface IAdmin extends Document {
+export interface IAdmin extends Row {
   email: string;
   password: string;
   role: string;
-  createdAt: Date;
-  updatedAt: Date;
-  comparePassword(enteredPassword: string): Promise<boolean>;
 }
 
-const AdminSchema: Schema = new Schema(
-  {
-    email: {
-      type: String,
-      required: [true, 'Email is required'],
-      unique: true,
-      trim: true,
-      lowercase: true,
-    },
-    password: {
-      type: String,
-      required: [true, 'Password is required'],
-      minlength: 6,
-      select: false, // Don't return password by default
-    },
-    role: {
-      type: String,
-      enum: ['admin'],
-      default: 'admin',
-    },
-  },
-  {
-    timestamps: true,
-  }
-);
+const COLUMNS = ['email', 'password', 'role'] as const;
 
-// Hash password before saving
-AdminSchema.pre<IAdmin>('save', async function (next) {
-  if (!this.isModified('password')) {
-    return next();
-  }
-  const salt = await bcrypt.genSalt(10);
-  this.password = await bcrypt.hash(this.password, salt);
-  next();
-});
+// The password hash is left out of normal reads
+export const Admin = table<IAdmin>('admins', COLUMNS, { lowercase: ['email'], hidden: ['password'] });
+const AdminWithPassword = table<IAdmin>('admins', COLUMNS, { lowercase: ['email'] });
 
-AdminSchema.methods.comparePassword = async function (enteredPassword: string): Promise<boolean> {
-  return await bcrypt.compare(enteredPassword, this.password);
-};
+export const findAdminForLogin = (email: string): Promise<IAdmin | null> =>
+  AdminWithPassword.findOne({ email });
 
-export const Admin = mongoose.model<IAdmin>('Admin', AdminSchema);
+export const createAdmin = async (email: string, password: string): Promise<IAdmin> =>
+  Admin.create({ email, password: await bcrypt.hash(password, 10), role: 'admin' });
