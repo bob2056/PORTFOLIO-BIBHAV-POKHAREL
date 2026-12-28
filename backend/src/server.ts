@@ -12,7 +12,8 @@ getJwtSecret();
 // Connect to PostgreSQL
 connectDB();
 
-const server = app.listen(PORT, () => {
+// 0.0.0.0 so the host's proxy (Render) can reach the service
+const server = app.listen(Number(PORT), "0.0.0.0", () => {
   console.log(`====================================================`);
   console.log(`🚀 Bibhav Pokharel Portfolio Backend Server Running`);
   console.log(`📡 URL: http://localhost:${PORT}`);

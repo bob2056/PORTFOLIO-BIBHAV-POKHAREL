@@ -89,13 +89,11 @@ export default function AdminPage() {
     _id?: string;
     name: string;
     category: SkillCategory;
-    level: number;
     icon: string;
     order: number;
   }>({
     name: "",
     category: "Frontend",
-    level: 80,
     icon: "code",
     order: 0,
   });
@@ -136,7 +134,7 @@ export default function AdminPage() {
       const errorObj = err as { message?: string };
       setLoginError(
         errorObj.message ||
-          "Authentication failed. Please verify backend is running on http://localhost:5000.",
+          "Authentication failed. Please check that the backend is running.",
       );
     } finally {
       setLoginLoading(false);
@@ -362,7 +360,6 @@ export default function AdminPage() {
     setSkillForm({
       name: "",
       category: "Frontend",
-      level: 80,
       icon: "code",
       order: 0,
     });
@@ -431,22 +428,22 @@ export default function AdminPage() {
   if (!isAuthenticated) {
     return (
       <div className="py-20 md:py-32 flex items-center justify-center px-4">
-        <div className="w-full max-w-md p-8 sm:p-10 rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/70 space-y-6">
+        <div className="w-full max-w-md p-8 sm:p-10 rounded-3xl border border-line/80 bg-card/80 space-y-6">
           <div className="text-center space-y-2">
-            <div className="w-12 h-12 rounded-2xl bg-indigo-600 dark:bg-cyan-500 text-white dark:text-slate-950 flex items-center justify-center mx-auto">
+            <div className="w-12 h-12 rounded-2xl bg-accent text-accent-contrast flex items-center justify-center mx-auto">
               <Shield className="w-6 h-6" />
             </div>
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
+            <h1 className="heading-sub text-fg">
               Admin Portal
             </h1>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-fg-muted">
               Sign in to manage portfolio content, projects, and contact
               inquiries.
             </p>
           </div>
 
           {loginError && (
-            <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-xs flex items-center gap-2">
+            <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/20 text-danger text-xs flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{loginError}</span>
             </div>
@@ -454,7 +451,7 @@ export default function AdminPage() {
 
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label htmlFor="login-email" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+              <label htmlFor="login-email" className="block text-xs font-mono font-medium text-fg-muted mb-1.5">
                 Admin Email
               </label>
               <input
@@ -463,12 +460,12 @@ export default function AdminPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                className="w-full px-4 py-2.5 rounded-xl border border-line bg-background text-fg text-sm focus:outline-none focus:ring-2 focus:ring-accent/50"
               />
             </div>
 
             <div>
-              <label htmlFor="login-password" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+              <label htmlFor="login-password" className="block text-xs font-mono font-medium text-fg-muted mb-1.5">
                 Password
               </label>
               <input
@@ -477,14 +474,14 @@ export default function AdminPage() {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                className="w-full px-4 py-2.5 rounded-xl border border-line bg-background text-fg text-sm focus:outline-none focus:ring-2 focus:ring-accent/50"
               />
             </div>
 
             <button
               type="submit"
               disabled={loginLoading}
-              className="w-full py-3 rounded-xl font-semibold text-sm bg-indigo-600 dark:bg-cyan-500 text-white dark:text-slate-950 hover:opacity-95 transition-opacity disabled:opacity-50 cursor-pointer"
+              className="w-full py-3 rounded-xl font-semibold text-sm bg-accent text-accent-contrast hover:opacity-95 transition-opacity disabled:opacity-50 cursor-pointer"
             >
               {loginLoading ? "Authenticating..." : "Sign In as Admin"}
             </button>
@@ -499,13 +496,13 @@ export default function AdminPage() {
     <div className="py-10 md:py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-slate-200 dark:border-slate-800">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-line">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-emerald-600 dark:text-emerald-400 mb-1">
+            <div className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-success mb-1">
               <span className="w-2 h-2 rounded-full bg-emerald-500" />
               <span>Admin Session Active</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+            <h1 className="heading-sub text-fg">
               Portfolio Control Panel
             </h1>
           </div>
@@ -513,14 +510,14 @@ export default function AdminPage() {
           <div className="flex items-center gap-3">
             <button
               onClick={loadAdminData}
-              className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors"
+              className="p-2 rounded-xl border border-line text-fg-muted hover:text-fg transition-colors"
               title="Refresh Data"
             >
               <RefreshCw className="w-4 h-4" />
             </button>
             <button
               onClick={handleLogout}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-red-500/20 bg-red-500/10 text-red-600 dark:text-red-400 text-xs font-semibold hover:bg-red-500/20 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-red-500/20 bg-red-500/10 text-danger text-xs font-semibold hover:bg-red-500/20 transition-colors"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>Sign Out</span>
@@ -533,8 +530,8 @@ export default function AdminPage() {
           <div
             className={`mb-6 p-4 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-2.5 ${
               alert.type === "success"
-                ? "bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400"
-                : "bg-red-500/10 border border-red-500/20 text-red-700 dark:text-red-400"
+                ? "bg-emerald-500/10 border border-emerald-500/20 text-success"
+                : "bg-red-500/10 border border-red-500/20 text-danger"
             }`}
           >
             {alert.type === "success" ? (
@@ -561,7 +558,7 @@ export default function AdminPage() {
             },
             {
               id: "skills",
-              label: "Skills & Levels",
+              label: "Skills",
               icon: <Cpu className="w-4 h-4" />,
             },
             {
@@ -577,8 +574,8 @@ export default function AdminPage() {
                 onClick={() => setActiveTab(tab.id as typeof activeTab)}
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 border ${
                   isActive
-                    ? "bg-indigo-600 text-white border-indigo-600 dark:bg-cyan-500 dark:text-slate-950 dark:border-cyan-500"
-                    : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:text-slate-900 dark:hover:text-white"
+                    ? "bg-accent text-accent-contrast border-accent"
+                    : "bg-card text-fg-muted border-line hover:text-fg"
                 }`}
               >
                 {tab.icon}
@@ -598,15 +595,15 @@ export default function AdminPage() {
 
         {/* TAB 1: PROFILE */}
         {activeTab === "profile" && (
-          <div className="p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/70 max-w-4xl space-y-6">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+          <div className="p-8 rounded-3xl border border-line/80 bg-card/80 max-w-4xl space-y-6">
+            <h2 className="text-xl font-bold text-fg">
               Edit Professional Profile
             </h2>
 
             <form onSubmit={handleProfileSave} className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label htmlFor="profile-name" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label htmlFor="profile-name" className="block text-xs font-mono font-medium text-fg-muted mb-1.5">
                     Full Name
                   </label>
                   <input
@@ -617,12 +614,12 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setProfile({ ...profile, fullName: e.target.value })
                     }
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-sm"
+                    className="w-full px-4 py-2.5 rounded-xl border border-line bg-background text-fg text-sm"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="profile-title" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label htmlFor="profile-title" className="block text-xs font-mono font-medium text-fg-muted mb-1.5">
                     Professional Title
                   </label>
                   <input
@@ -636,13 +633,13 @@ export default function AdminPage() {
                         professionalTitle: e.target.value,
                       })
                     }
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-sm"
+                    className="w-full px-4 py-2.5 rounded-xl border border-line bg-background text-fg text-sm"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="profile-intro" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                <label htmlFor="profile-intro" className="block text-xs font-mono font-medium text-fg-muted mb-1.5">
                   Short Introduction
                 </label>
                 <textarea
@@ -653,12 +650,12 @@ export default function AdminPage() {
                   onChange={(e) =>
                     setProfile({ ...profile, shortIntro: e.target.value })
                   }
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-sm"
+                  className="w-full px-4 py-2.5 rounded-xl border border-line bg-background text-fg text-sm"
                 />
               </div>
 
               <div>
-                <label htmlFor="profile-about" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                <label htmlFor="profile-about" className="block text-xs font-mono font-medium text-fg-muted mb-1.5">
                   About Description
                 </label>
                 <textarea
@@ -669,13 +666,13 @@ export default function AdminPage() {
                   onChange={(e) =>
                     setProfile({ ...profile, aboutDescription: e.target.value })
                   }
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-sm"
+                  className="w-full px-4 py-2.5 rounded-xl border border-line bg-background text-fg text-sm"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
                 <div>
-                  <label htmlFor="profile-email" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label htmlFor="profile-email" className="block text-xs font-mono font-medium text-fg-muted mb-1.5">
                     Email
                   </label>
                   <input
@@ -686,12 +683,12 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setProfile({ ...profile, email: e.target.value })
                     }
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-sm"
+                    className="w-full px-4 py-2.5 rounded-xl border border-line bg-background text-fg text-sm"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="profile-phone" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label htmlFor="profile-phone" className="block text-xs font-mono font-medium text-fg-muted mb-1.5">
                     Phone Placeholder
                   </label>
                   <input
@@ -701,12 +698,12 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setProfile({ ...profile, phone: e.target.value })
                     }
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-sm"
+                    className="w-full px-4 py-2.5 rounded-xl border border-line bg-background text-fg text-sm"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="profile-location" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label htmlFor="profile-location" className="block text-xs font-mono font-medium text-fg-muted mb-1.5">
                     Location
                   </label>
                   <input
@@ -716,14 +713,14 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setProfile({ ...profile, location: e.target.value })
                     }
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-sm"
+                    className="w-full px-4 py-2.5 rounded-xl border border-line bg-background text-fg text-sm"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label htmlFor="profile-github" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label htmlFor="profile-github" className="block text-xs font-mono font-medium text-fg-muted mb-1.5">
                     GitHub URL
                   </label>
                   <input
@@ -733,12 +730,12 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setProfile({ ...profile, githubUrl: e.target.value })
                     }
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-sm"
+                    className="w-full px-4 py-2.5 rounded-xl border border-line bg-background text-fg text-sm"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="profile-linkedin" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label htmlFor="profile-linkedin" className="block text-xs font-mono font-medium text-fg-muted mb-1.5">
                     LinkedIn URL
                   </label>
                   <input
@@ -748,14 +745,14 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setProfile({ ...profile, linkedinUrl: e.target.value })
                     }
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-sm"
+                    className="w-full px-4 py-2.5 rounded-xl border border-line bg-background text-fg text-sm"
                   />
                 </div>
               </div>
 
               {/* Upload Profile Image via Multer */}
               <div>
-                <label htmlFor="profile-cv" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                <label htmlFor="profile-cv" className="block text-xs font-mono font-medium text-fg-muted mb-1.5">
                   CV Link
                 </label>
                 <input
@@ -766,15 +763,15 @@ export default function AdminPage() {
                   onChange={(e) =>
                     setProfile({ ...profile, cvUrl: e.target.value })
                   }
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-sm"
+                  className="w-full px-4 py-2.5 rounded-xl border border-line bg-background text-fg text-sm"
                 />
-                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                <p className="mt-1 text-xs text-fg-muted">
                   Adds a Download CV button to your home page. Leave empty to hide it.
                 </p>
               </div>
 
               <div>
-                <label htmlFor="profile-photo" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                <label htmlFor="profile-photo" className="block text-xs font-mono font-medium text-fg-muted mb-1.5">
                   Upload Profile Photo (Multer endpoint)
                 </label>
                 <div className="flex items-center gap-4">
@@ -785,10 +782,10 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setProfileImageFile(e.target.files?.[0] || null)
                     }
-                    className="text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 dark:file:bg-slate-800 file:text-indigo-700 dark:file:text-cyan-400 hover:file:bg-indigo-100"
+                    className="text-xs text-fg-muted file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-accent/10 file:text-accent hover:file:bg-accent/10"
                   />
                   {profile.profileImage && (
-                    <span className="text-xs text-slate-400 font-mono">
+                    <span className="text-xs text-fg-muted font-mono">
                       Current: {profile.profileImage}
                     </span>
                   )}
@@ -798,7 +795,7 @@ export default function AdminPage() {
               <button
                 type="submit"
                 disabled={profileSaving}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm bg-indigo-600 dark:bg-cyan-500 text-white dark:text-slate-950 hover:opacity-90 cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm bg-accent text-accent-contrast hover:opacity-90 cursor-pointer"
               >
                 <Save className="w-4 h-4" />
                 <span>
@@ -815,15 +812,15 @@ export default function AdminPage() {
         {activeTab === "projects" && (
           <div className="space-y-8">
             {/* Form */}
-            <div className="p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/70 max-w-4xl space-y-6">
+            <div className="p-8 rounded-3xl border border-line/80 bg-card/80 max-w-4xl space-y-6">
               <div className="flex items-center justify-between">
-                <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+                <h2 className="text-xl font-bold text-fg">
                   {isEditingProject ? "Edit Project" : "Add New Project"}
                 </h2>
                 {isEditingProject && (
                   <button
                     onClick={resetProjectForm}
-                    className="text-xs font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300"
+                    className="text-xs font-semibold text-fg-muted hover:text-fg-muted"
                   >
                     Cancel Editing
                   </button>
@@ -833,7 +830,7 @@ export default function AdminPage() {
               <form onSubmit={handleProjectSubmit} className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label htmlFor="project-title" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                    <label htmlFor="project-title" className="block text-xs font-mono font-medium text-fg-muted mb-1.5">
                       Project Title *
                     </label>
                     <input
@@ -848,12 +845,12 @@ export default function AdminPage() {
                         })
                       }
                       placeholder="Full-Stack PERN Blog Platform"
-                      className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-sm"
+                      className="w-full px-4 py-2.5 rounded-xl border border-line bg-background text-fg text-sm"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="project-category" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                    <label htmlFor="project-category" className="block text-xs font-mono font-medium text-fg-muted mb-1.5">
                       Category *
                     </label>
                     <select
@@ -865,7 +862,7 @@ export default function AdminPage() {
                           category: e.target.value as ProjectCategory,
                         })
                       }
-                      className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-sm"
+                      className="w-full px-4 py-2.5 rounded-xl border border-line bg-background text-fg text-sm"
                     >
                       <option value="Full Stack">Full Stack</option>
                       <option value="Frontend">Frontend</option>
@@ -877,7 +874,7 @@ export default function AdminPage() {
                 </div>
 
                 <div>
-                  <label htmlFor="project-short" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label htmlFor="project-short" className="block text-xs font-mono font-medium text-fg-muted mb-1.5">
                     Short Description *
                   </label>
                   <input
@@ -892,12 +889,12 @@ export default function AdminPage() {
                       })
                     }
                     placeholder="Brief 1-2 sentence overview for cards"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-sm"
+                    className="w-full px-4 py-2.5 rounded-xl border border-line bg-background text-fg text-sm"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="project-full" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label htmlFor="project-full" className="block text-xs font-mono font-medium text-fg-muted mb-1.5">
                     Full Description & Architecture *
                   </label>
                   <textarea
@@ -912,12 +909,12 @@ export default function AdminPage() {
                       })
                     }
                     placeholder="Comprehensive explanation of features, challenges, and architectural decisions"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-sm"
+                    className="w-full px-4 py-2.5 rounded-xl border border-line bg-background text-fg text-sm"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="project-problem" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label htmlFor="project-problem" className="block text-xs font-mono font-medium text-fg-muted mb-1.5">
                     Problem it solves
                   </label>
                   <textarea
@@ -927,12 +924,12 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setProjectForm({ ...projectForm, problem: e.target.value })
                     }
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-sm"
+                    className="w-full px-4 py-2.5 rounded-xl border border-line bg-background text-fg text-sm"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="project-tradeoff" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label htmlFor="project-tradeoff" className="block text-xs font-mono font-medium text-fg-muted mb-1.5">
                     Key trade-off or result
                   </label>
                   <textarea
@@ -942,12 +939,12 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setProjectForm({ ...projectForm, tradeoff: e.target.value })
                     }
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-sm"
+                    className="w-full px-4 py-2.5 rounded-xl border border-line bg-background text-fg text-sm"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="project-tech" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label htmlFor="project-tech" className="block text-xs font-mono font-medium text-fg-muted mb-1.5">
                     Technologies (comma separated) *
                   </label>
                   <input
@@ -962,13 +959,13 @@ export default function AdminPage() {
                       })
                     }
                     placeholder="React, TypeScript, Node.js, Express, PostgreSQL, Tailwind CSS"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-sm"
+                    className="w-full px-4 py-2.5 rounded-xl border border-line bg-background text-fg text-sm"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label htmlFor="project-github" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                    <label htmlFor="project-github" className="block text-xs font-mono font-medium text-fg-muted mb-1.5">
                       GitHub URL
                     </label>
                     <input
@@ -982,12 +979,12 @@ export default function AdminPage() {
                         })
                       }
                       placeholder="https://github.com/bob2056/..."
-                      className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-sm"
+                      className="w-full px-4 py-2.5 rounded-xl border border-line bg-background text-fg text-sm"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="project-live" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                    <label htmlFor="project-live" className="block text-xs font-mono font-medium text-fg-muted mb-1.5">
                       Live Demo URL
                     </label>
                     <input
@@ -1001,7 +998,7 @@ export default function AdminPage() {
                         })
                       }
                       placeholder="https://my-demo-app.com"
-                      className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-sm"
+                      className="w-full px-4 py-2.5 rounded-xl border border-line bg-background text-fg text-sm"
                     />
                   </div>
                 </div>
@@ -1017,11 +1014,11 @@ export default function AdminPage() {
                         featured: e.target.checked,
                       })
                     }
-                    className="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500"
+                    className="w-4 h-4 rounded text-accent focus:ring-accent"
                   />
                   <label
                     htmlFor="featured"
-                    className="text-xs font-mono font-medium text-slate-700 dark:text-slate-300"
+                    className="text-xs font-mono font-medium text-fg-muted"
                   >
                     Feature this project on home page
                   </label>
@@ -1030,7 +1027,7 @@ export default function AdminPage() {
                 <button
                   type="submit"
                   disabled={projectSaving}
-                  className="disabled:opacity-50 inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm bg-indigo-600 dark:bg-cyan-500 text-white dark:text-slate-950 hover:opacity-90 cursor-pointer"
+                  className="disabled:opacity-50 inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm bg-accent text-accent-contrast hover:opacity-90 cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   <span>
@@ -1044,7 +1041,7 @@ export default function AdminPage() {
 
             {/* List */}
             <div className="space-y-4">
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+              <h3 className="text-lg font-bold text-fg">
                 Existing Projects ({projects.length})
               </h3>
 
@@ -1052,11 +1049,11 @@ export default function AdminPage() {
                 {projects.map((p) => (
                   <div
                     key={p._id || p.slug}
-                    className="p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/60 flex items-start justify-between gap-4"
+                    className="p-5 rounded-2xl border border-line/80 bg-card/70 flex items-start justify-between gap-4"
                   >
                     <div>
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-cyan-400">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-muted text-fg-muted">
                           {p.category}
                         </span>
                         {p.featured && (
@@ -1065,10 +1062,10 @@ export default function AdminPage() {
                           </span>
                         )}
                       </div>
-                      <h4 className="text-base font-bold text-slate-900 dark:text-white">
+                      <h4 className="text-base font-bold text-fg">
                         {p.title}
                       </h4>
-                      <p className="text-xs text-slate-500 mt-1 line-clamp-2">
+                      <p className="text-xs text-fg-muted mt-1 line-clamp-2">
                         {p.shortDescription}
                       </p>
                     </div>
@@ -1076,14 +1073,14 @@ export default function AdminPage() {
                     <div className="flex items-center gap-1.5 shrink-0">
                       <button
                         onClick={() => handleEditProject(p)}
-                        className="p-2 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-cyan-400"
+                        className="p-2 rounded-lg border border-line text-fg-muted hover:text-accent"
                         title="Edit Project"
                       >
                         <Edit className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => handleDeleteProject(p._id)}
-                        className="p-2 rounded-lg border border-red-500/20 text-red-500 hover:bg-red-500/10"
+                        className="p-2 rounded-lg border border-red-500/20 text-danger hover:bg-red-500/10"
                         title="Delete Project"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -1099,15 +1096,15 @@ export default function AdminPage() {
         {/* TAB 3: SKILLS */}
         {activeTab === "skills" && (
           <div className="space-y-8">
-            <div className="p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/70 max-w-2xl space-y-6">
-              <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+            <div className="p-8 rounded-3xl border border-line/80 bg-card/80 max-w-2xl space-y-6">
+              <h2 className="text-xl font-bold text-fg">
                 {skillForm._id ? "Edit Skill" : "Add New Skill"}
               </h2>
 
               <form onSubmit={handleSkillSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="skill-name" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                    <label htmlFor="skill-name" className="block text-xs font-mono font-medium text-fg-muted mb-1.5">
                       Skill Name *
                     </label>
                     <input
@@ -1119,12 +1116,12 @@ export default function AdminPage() {
                         setSkillForm({ ...skillForm, name: e.target.value })
                       }
                       placeholder="e.g. Next.js"
-                      className="w-full px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-sm"
+                      className="w-full px-4 py-2 rounded-xl border border-line bg-background text-fg text-sm"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="skill-category" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                    <label htmlFor="skill-category" className="block text-xs font-mono font-medium text-fg-muted mb-1.5">
                       Category *
                     </label>
                     <select
@@ -1136,7 +1133,7 @@ export default function AdminPage() {
                           category: e.target.value as SkillCategory,
                         })
                       }
-                      className="w-full px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-sm"
+                      className="w-full px-4 py-2 rounded-xl border border-line bg-background text-fg text-sm"
                     >
                       <option value="Frontend">Frontend</option>
                       <option value="Backend">Backend</option>
@@ -1151,32 +1148,10 @@ export default function AdminPage() {
                   </div>
                 </div>
 
-                <div>
-                  <div className="flex items-center justify-between mb-1.5">
-                    <label htmlFor="skill-level" className="text-xs font-mono font-medium text-slate-700 dark:text-slate-300">
-                      Proficiency Level ({skillForm.level}%)
-                    </label>
-                  </div>
-                  <input
-                    id="skill-level"
-                    type="range"
-                    min="10"
-                    max="100"
-                    value={skillForm.level}
-                    onChange={(e) =>
-                      setSkillForm({
-                        ...skillForm,
-                        level: Number(e.target.value),
-                      })
-                    }
-                    className="w-full accent-indigo-600 dark:accent-cyan-400"
-                  />
-                </div>
-
                 <button
                   type="submit"
                   disabled={skillSaving}
-                  className="disabled:opacity-50 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-xs bg-indigo-600 dark:bg-cyan-500 text-white dark:text-slate-950 hover:opacity-90 cursor-pointer"
+                  className="disabled:opacity-50 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-xs bg-accent text-accent-contrast hover:opacity-90 cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>{skillForm._id ? "Update Skill" : "Add Skill"}</span>
@@ -1189,20 +1164,20 @@ export default function AdminPage() {
               {skills.map((s) => (
                 <div
                   key={s._id || s.name}
-                  className="p-4 rounded-xl border border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/60 flex items-center justify-between gap-3"
+                  className="p-4 rounded-xl border border-line/80 bg-card/70 flex items-center justify-between gap-3"
                 >
                   <div>
-                    <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                    <h4 className="text-sm font-bold text-fg">
                       {s.name}
                     </h4>
-                    <span className="text-xs text-slate-500 font-mono">
-                      {s.category} • {s.level}%
+                    <span className="text-xs text-fg-muted font-mono">
+                      {s.category}
                     </span>
                   </div>
 
                   <button
                     onClick={() => handleDeleteSkill(s._id)}
-                    className="p-1.5 rounded-lg text-red-500 hover:bg-red-500/10"
+                    className="p-1.5 rounded-lg text-danger hover:bg-red-500/10"
                     title="Delete Skill"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -1216,14 +1191,14 @@ export default function AdminPage() {
         {/* TAB 4: CONTACT MESSAGES */}
         {activeTab === "messages" && (
           <div className="space-y-4">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+            <h2 className="text-xl font-bold text-fg">
               Recruiter & Inbound Contact Messages ({messages.length})
             </h2>
 
             {messages.length === 0 ? (
-              <div className="text-center py-16 px-4 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800">
-                <Mail className="w-10 h-10 text-slate-400 mx-auto mb-2" />
-                <p className="text-sm text-slate-500">
+              <div className="text-center py-16 px-4 rounded-2xl border border-dashed border-line">
+                <Mail className="w-10 h-10 text-fg-muted mx-auto mb-2" />
+                <p className="text-sm text-fg-muted">
                   No contact messages received yet.
                 </p>
               </div>
@@ -1234,21 +1209,21 @@ export default function AdminPage() {
                     key={m._id}
                     className={`p-6 rounded-2xl border transition-all ${
                       m.status === "unread"
-                        ? "border-indigo-500/50 dark:border-cyan-500/50 bg-indigo-50/20 dark:bg-cyan-950/20 shadow-sm"
-                        : "border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/60"
+                        ? "border-accent/50 bg-accent/10 shadow-sm"
+                        : "border-line/80 bg-card/70"
                     }`}
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                       <div>
                         <div className="flex items-center gap-2">
-                          <h4 className="text-base font-bold text-slate-900 dark:text-white">
+                          <h4 className="text-base font-bold text-fg">
                             {m.name}
                           </h4>
                           <span
                             className={`px-2 py-0.5 rounded text-[10px] font-mono font-semibold ${
                               m.status === "unread"
-                                ? "bg-amber-500/10 text-amber-600 dark:text-amber-400"
-                                : "bg-slate-100 dark:bg-slate-800 text-slate-500"
+                                ? "bg-amber-500/10 text-warning"
+                                : "bg-muted text-fg-muted"
                             }`}
                           >
                             {m.status}
@@ -1256,7 +1231,7 @@ export default function AdminPage() {
                         </div>
                         <a
                           href={`mailto:${m.email}`}
-                          className="text-xs text-indigo-600 dark:text-cyan-400 hover:underline"
+                          className="text-xs text-accent hover:underline"
                         >
                           {m.email}
                         </a>
@@ -1264,14 +1239,14 @@ export default function AdminPage() {
 
                       <div className="flex items-center gap-2 self-start sm:self-center">
                         {m.createdAt && (
-                          <span className="text-xs text-slate-400 font-mono">
+                          <span className="text-xs text-fg-muted font-mono">
                             {formatDate(m.createdAt)}
                           </span>
                         )}
                         {m.status === "unread" && (
                           <button
                             onClick={() => handleMarkAsRead(m._id)}
-                            className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600"
+                            className="p-1.5 rounded-lg border border-line text-xs font-medium text-fg-muted hover:text-emerald-600"
                             title="Mark as Read"
                           >
                             <Check className="w-3.5 h-3.5" />
@@ -1279,7 +1254,7 @@ export default function AdminPage() {
                         )}
                         <button
                           onClick={() => handleDeleteMessage(m._id)}
-                          className="p-1.5 rounded-lg border border-red-500/20 text-red-500 hover:bg-red-500/10"
+                          className="p-1.5 rounded-lg border border-red-500/20 text-danger hover:bg-red-500/10"
                           title="Delete Message"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -1287,10 +1262,10 @@ export default function AdminPage() {
                       </div>
                     </div>
 
-                    <div className="text-xs font-mono font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                    <div className="text-xs font-mono font-semibold text-fg-muted mb-1">
                       Subject: {m.subject}
                     </div>
-                    <p className="text-sm text-slate-600 dark:text-slate-400 whitespace-pre-wrap leading-relaxed">
+                    <p className="text-sm text-fg-muted whitespace-pre-wrap leading-relaxed">
                       {m.message}
                     </p>
                   </div>

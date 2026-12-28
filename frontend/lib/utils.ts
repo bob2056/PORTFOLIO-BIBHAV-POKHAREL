@@ -40,18 +40,21 @@ export const isListedProject = (project: Project) =>
 export const listedProjects = (projects: Project[]) => {
   const listed = projects.filter(isListedProject);
   const [ecommerce] = FALLBACK_PROJECTS;
-  return listed.some((p) => p.slug === ecommerce.slug) ? listed : [ecommerce, ...listed];
+  const all = listed.some((p) => p.slug === ecommerce.slug) ? listed : [ecommerce, ...listed];
+  // E-commerce first, then other full-stack work, then the rest
+  const rank = (p: Project) => (p.slug === ecommerce.slug ? 0 : p.category === "Full Stack" ? 1 : 2);
+  return [...all].sort((a, b) => rank(a) - rank(b));
 };
 
 // Fallback profile for resilient offline/development experience
 export const FALLBACK_PROFILE: Profile = {
   fullName: "Bibhav Pokharel",
   professionalTitle:
-    "Advanced Computing Student | Full-Stack PERN & AI/ML Developer",
+    "Junior Full-Stack Developer | MERN Stack",
   shortIntro:
-    "Passionate Advanced Computing student and Software Developer specializing in full-stack PERN (PostgreSQL, Express, React, Node.js, Next.js) web applications and applied AI / Machine Learning solutions.",
+    "Junior Full-Stack Developer with an MSc in Advanced Computer Science (Distinction) from Keele University, building web applications with React, Next.js, Node.js and Express.",
   aboutDescription:
-    "I am an MSc Advanced Computing student at Keele University / British College, holding a BSc in Computer Science and Information Technology (CSIT) from Tribhuvan University (2019–2023). My core focus centers on modern full-stack PERN engineering (Next.js, React, Node.js, Express, PostgreSQL, TypeScript) and applied AI / Machine Learning pipelines in Python (Scikit-learn, neural networks, predictive modeling, NLP). I am committed to clean code, scalable architecture, and continuous learning.",
+    "I hold an MSc in Advanced Computer Science with Distinction from Keele University, studied at British International College, and a BSc in CSIT from Tribhuvan University (2019–2024). I worked as an Odoo ERP Developer Intern at Shreeram Group Pvt Ltd. My core focus is full-stack web development (Next.js, React, Node.js, Express, PostgreSQL, TypeScript). I am looking for MERN Stack and junior full-stack developer roles.",
   profileImage: "/profile.jpg",
   email: CONTACT_EMAIL,
   phone: "[ADD YOUR PHONE]",
@@ -61,7 +64,7 @@ export const FALLBACK_PROFILE: Profile = {
   cvUrl: "[ADD YOUR CV]",
   personalWebsiteUrl: "https://bibhavpokharel.com",
   yearsOfExperience: "1+ Years (Academic & Practical Development)",
-  availability: "Available for Full-Stack PERN & AI/ML Developer Roles",
+  availability: "Available for MERN Stack & Junior Full-Stack Roles",
 };
 
 // Fallback featured projects
@@ -74,7 +77,7 @@ export const FALLBACK_PROJECTS: Project[] = [
       "E-commerce web app with a Next.js storefront and admin panel on a TypeScript / Express API.",
     fullDescription:
       "A full-stack e-commerce project: a Next.js storefront and admin panel for brands, categories and banners, backed by a TypeScript / Express API with JWT authentication, role-based access, image uploads and real-time chat over Socket.IO.",
-    technologies: ["Next.js", "React", "TypeScript", "Express", "PostgreSQL", "Socket.IO", "Tailwind CSS"],
+    technologies: ["Next.js", "React", "TypeScript", "Express", "MongoDB", "PostgreSQL", "Socket.IO", "Tailwind CSS"],
     category: "Full Stack",
     image: "",
     githubUrl: "https://github.com/bob2056/Ecommerce-simple-crud-app",
@@ -107,144 +110,40 @@ export const FALLBACK_PROJECTS: Project[] = [
 
 // Fallback skills matching Bibhav's exact profile
 export const FALLBACK_SKILLS: Skill[] = [
-  // Frontend
-  {
-    name: "HTML5 & CSS3",
-    category: "Frontend",
-    level: 95,
-    icon: "html",
-    order: 1,
-  },
-  {
-    name: "JavaScript (ES6+)",
-    category: "Frontend",
-    level: 90,
-    icon: "javascript",
-    order: 2,
-  },
-  {
-    name: "TypeScript",
-    category: "Frontend",
-    level: 85,
-    icon: "typescript",
-    order: 3,
-  },
-  { name: "React", category: "Frontend", level: 90, icon: "react", order: 4 },
-  {
-    name: "Next.js",
-    category: "Frontend",
-    level: 85,
-    icon: "nextjs",
-    order: 5,
-  },
-  {
-    name: "Tailwind CSS",
-    category: "Frontend",
-    level: 90,
-    icon: "tailwind",
-    order: 6,
-  },
-
-  // Backend
-  { name: "Node.js", category: "Backend", level: 88, icon: "nodejs", order: 1 },
-  {
-    name: "Express.js",
-    category: "Backend",
-    level: 88,
-    icon: "express",
-    order: 2,
-  },
-  { name: "Python", category: "Backend", level: 85, icon: "python", order: 3 },
-  {
-    name: "Flask / FastAPI",
-    category: "Backend",
-    level: 82,
-    icon: "flask",
-    order: 4,
-  },
-  {
-    name: "RESTful API Architecture",
-    category: "Backend",
-    level: 88,
-    icon: "api",
-    order: 5,
-  },
-
-  // Database
-  {
-    name: "SQL / PostgreSQL",
-    category: "Database",
-    level: 82,
-    icon: "postgresql",
-    order: 1,
-  },
-
-  // Programming
-  {
-    name: "JavaScript",
-    category: "Programming",
-    level: 90,
-    icon: "javascript",
-    order: 1,
-  },
-  {
-    name: "TypeScript",
-    category: "Programming",
-    level: 86,
-    icon: "typescript",
-    order: 2,
-  },
-  {
-    name: "Python",
-    category: "Programming",
-    level: 88,
-    icon: "python",
-    order: 3,
-  },
-
-  // AI / ML
-  {
-    name: "Machine Learning",
-    category: "AI / Machine Learning",
-    level: 80,
-    icon: "brain",
-    order: 1,
-  },
-  {
-    name: "Scikit-learn",
-    category: "AI / Machine Learning",
-    level: 82,
-    icon: "scikit",
-    order: 2,
-  },
-  {
-    name: "TensorFlow",
-    category: "AI / Machine Learning",
-    level: 72,
-    icon: "tensorflow",
-    order: 3,
-  },
-
-  // Tools
-  { name: "Git & GitHub", category: "Tools", level: 90, icon: "git", order: 1 },
-  { name: "VS Code", category: "Tools", level: 95, icon: "vscode", order: 2 },
-  { name: "Postman", category: "Tools", level: 88, icon: "postman", order: 3 },
-
-  // DevOps
-  {
-    name: "Linux / Bash Scripting",
-    category: "DevOps",
-    level: 80,
-    icon: "linux",
-    order: 2,
-  },
-  {
-    name: "CI/CD & Cloud Basics",
-    category: "DevOps",
-    level: 72,
-    icon: "cloud",
-    order: 3,
-  },
+  { name: 'React', category: 'Frontend', level: 80, icon: 'code', order: 1 },
+  { name: 'Next.js', category: 'Frontend', level: 80, icon: 'code', order: 2 },
+  { name: 'Tailwind CSS', category: 'Frontend', level: 80, icon: 'code', order: 3 },
+  { name: 'shadcn/ui', category: 'Frontend', level: 80, icon: 'code', order: 4 },
+  { name: 'Responsive Web Design', category: 'Frontend', level: 80, icon: 'code', order: 5 },
+  { name: 'Node.js', category: 'Backend', level: 80, icon: 'code', order: 1 },
+  { name: 'Express.js', category: 'Backend', level: 80, icon: 'code', order: 2 },
+  { name: 'RESTful APIs', category: 'Backend', level: 80, icon: 'code', order: 3 },
+  { name: 'API Integration', category: 'Backend', level: 80, icon: 'code', order: 4 },
+  { name: 'Middleware', category: 'Backend', level: 80, icon: 'code', order: 5 },
+  { name: 'CRUD', category: 'Backend', level: 80, icon: 'code', order: 6 },
+  { name: 'Axios', category: 'Backend', level: 80, icon: 'code', order: 7 },
+  { name: 'JWT Authentication', category: 'Backend', level: 80, icon: 'code', order: 8 },
+  { name: 'Role-Based Access Control', category: 'Backend', level: 80, icon: 'code', order: 9 },
+  { name: 'Socket.IO', category: 'Backend', level: 80, icon: 'code', order: 10 },
+  { name: 'File Uploads', category: 'Backend', level: 80, icon: 'code', order: 11 },
+  { name: 'Email Integration', category: 'Backend', level: 80, icon: 'code', order: 12 },
+  { name: 'Validation & Error Handling', category: 'Backend', level: 80, icon: 'code', order: 13 },
+  { name: 'CMS Development', category: 'Backend', level: 80, icon: 'code', order: 14 },
+  { name: 'PostgreSQL', category: 'Database', level: 80, icon: 'code', order: 1 },
+  { name: 'MongoDB', category: 'Database', level: 80, icon: 'code', order: 2 },
+  { name: 'Mongoose', category: 'Database', level: 80, icon: 'code', order: 3 },
+  { name: 'Database Design', category: 'Database', level: 80, icon: 'code', order: 4 },
+  { name: 'JavaScript', category: 'Programming', level: 80, icon: 'code', order: 1 },
+  { name: 'TypeScript', category: 'Programming', level: 80, icon: 'code', order: 2 },
+  { name: 'Python', category: 'Programming', level: 80, icon: 'code', order: 3 },
+  { name: 'HTML5 & CSS3', category: 'Programming', level: 80, icon: 'code', order: 4 },
+  { name: 'Git & GitHub', category: 'Tools', level: 80, icon: 'code', order: 1 },
+  { name: 'Linux', category: 'Tools', level: 80, icon: 'code', order: 2 },
+  { name: 'Postman', category: 'Tools', level: 80, icon: 'code', order: 3 },
+  { name: 'npm', category: 'Tools', level: 80, icon: 'code', order: 4 },
+  { name: 'Vercel', category: 'Tools', level: 80, icon: 'code', order: 5 },
+  { name: 'Odoo', category: 'Tools', level: 80, icon: 'code', order: 6 },
+  { name: 'AI API Integration', category: 'AI / Machine Learning', level: 80, icon: 'code', order: 1 },
 ];
 
 export const FALLBACK_REPOS: GitHubRepo[] = [

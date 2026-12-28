@@ -4,11 +4,11 @@ import { Profile } from '../models/Profile';
 // Default Bibhav Pokharel profile fallback if DB empty
 const DEFAULT_PROFILE = {
   fullName: 'Bibhav Pokharel',
-  professionalTitle: 'Advanced Computing Student | Full-Stack PERN & AI/ML Developer',
+  professionalTitle: "Junior Full-Stack Developer | MERN Stack",
   shortIntro:
-    'Passionate Advanced Computing student and Software Developer specializing in full-stack PERN (PostgreSQL, Express, React, Node.js, Next.js) web applications and applied AI / Machine Learning solutions.',
+    "Junior Full-Stack Developer with an MSc in Advanced Computer Science (Distinction) from Keele University, building web applications with React, Next.js, Node.js and Express.",
   aboutDescription:
-    'I am an MSc Advanced Computing student at Keele University / British College, with a BSc in CSIT from Tribhuvan University (2019-2023). My core focus centers on modern full-stack PERN engineering (Next.js, React, Node.js, Express, PostgreSQL, TypeScript) and applied AI / Machine Learning pipelines in Python (Scikit-learn, neural networks, predictive modeling, NLP). Currently seeking opportunities as a Full-Stack PERN Developer, AI/ML Engineer, or Software Engineer.',
+    "I hold an MSc in Advanced Computer Science with Distinction from Keele University, studied at British International College, and a BSc in CSIT from Tribhuvan University (2019–2024). I worked as an Odoo ERP Developer Intern at Shreeram Group Pvt Ltd. My core focus is full-stack web development (Next.js, React, Node.js, Express, PostgreSQL, TypeScript). I am looking for MERN Stack and junior full-stack developer roles.",
   profileImage: '/profile.jpg',
   email: 'bibhav.bale@gmail.com',
   phone: '[ADD YOUR PHONE]',
@@ -18,7 +18,7 @@ const DEFAULT_PROFILE = {
   cvUrl: '[ADD YOUR CV]',
   personalWebsiteUrl: 'https://bibhavpokharel.com',
   yearsOfExperience: '1+ Years (Academic & Practical Development)',
-  availability: 'Available for Full-Stack PERN & AI/ML Developer Roles',
+  availability: "Available for MERN Stack & Junior Full-Stack Roles",
 };
 
 // GET /api/profile

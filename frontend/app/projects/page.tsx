@@ -64,16 +64,16 @@ export default function ProjectsPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl mb-12 space-y-3">
-          <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-cyan-400 text-xs font-mono font-medium tracking-wider uppercase">
+          <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-mono font-medium tracking-wider uppercase">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Showcase & Code</span>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <h1 className="heading-page text-fg">
             Projects Portfolio
           </h1>
-          <p className="text-slate-600 dark:text-slate-400 text-lg">
+          <p className="text-fg-muted text-lg">
             A comprehensive collection of full-stack web applications, backend
-            services, and machine learning models built by Bibhav Pokharel.
+            services, and data analysis work by Bibhav Pokharel.
           </p>
         </div>
 
@@ -90,8 +90,8 @@ export default function ProjectsPage() {
                   aria-pressed={isActive}
                   className={`min-h-11 px-3.5 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 border ${
                     isActive
-                      ? "bg-indigo-600 text-white border-indigo-600 dark:bg-cyan-500 dark:text-slate-950 dark:border-cyan-500"
-                      : "bg-white/80 dark:bg-slate-900/80 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:text-slate-900 dark:hover:text-white"
+                      ? "bg-accent text-accent-contrast border-accent"
+                      : "bg-card/80 text-fg-muted border-line hover:text-fg"
                   }`}
                 >
                   {cat}
@@ -102,14 +102,14 @@ export default function ProjectsPage() {
 
           {/* Search Box */}
           <div className="relative w-full md:w-72">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-fg-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="search"
               aria-label="Search projects"
               placeholder="Search by title, tech..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full min-h-11 pl-10 pr-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 dark:focus:ring-cyan-500/50 text-xs sm:text-sm transition-all"
+              className="w-full min-h-11 pl-10 pr-4 rounded-xl border border-line bg-card text-fg placeholder:text-fg-muted focus:outline-none focus:ring-2 focus:ring-accent/50 text-xs sm:text-sm transition-all"
             />
           </div>
         </div>
@@ -118,7 +118,7 @@ export default function ProjectsPage() {
         <div
           role="group"
           aria-label="Filter by technology"
-          className="mb-10 flex gap-2 overflow-x-auto border-b border-slate-200 dark:border-slate-800 p-1 pb-6"
+          className="mb-10 flex gap-2 overflow-x-auto border-b border-line p-1 pb-6"
         >
           {technologies.map((tech) => {
             const isActive = selectedTech === tech;
@@ -130,8 +130,8 @@ export default function ProjectsPage() {
                 aria-pressed={isActive}
                 className={`min-h-11 shrink-0 rounded-lg border px-3 text-xs font-mono transition-colors cursor-pointer ${
                   isActive
-                    ? "border-indigo-600 bg-indigo-600 text-white dark:border-cyan-500 dark:bg-cyan-500 dark:text-slate-950"
-                    : "border-slate-200 text-slate-600 dark:border-slate-800 dark:text-slate-400"
+                    ? "border-accent bg-accent text-accent-contrast"
+                    : "border-line text-fg-muted"
                 }`}
               >
                 {tech}
@@ -143,12 +143,12 @@ export default function ProjectsPage() {
         {/* Projects Grid */}
         <h2 className="sr-only">Project list</h2>
         {filteredProjects.length === 0 ? (
-          <div className="text-center py-20 px-4 rounded-3xl border border-dashed border-slate-200 dark:border-slate-800">
-            <Layers className="w-12 h-12 text-slate-400 mx-auto mb-3" />
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-1">
+          <div className="text-center py-20 px-4 rounded-3xl border border-dashed border-line">
+            <Layers className="w-12 h-12 text-fg-muted mx-auto mb-3" />
+            <h3 className="text-lg font-bold text-fg mb-1">
               No matching projects found
             </h3>
-            <p className="text-sm text-slate-500 mb-6">
+            <p className="text-sm text-fg-muted mb-6">
               Try adjusting your search criteria or resetting filters.
             </p>
             <button
@@ -157,13 +157,13 @@ export default function ProjectsPage() {
                 setSearchQuery("");
                 setSelectedTech(null);
               }}
-              className="min-h-11 px-4 rounded-xl text-xs font-semibold bg-indigo-600 dark:bg-cyan-500 text-white dark:text-slate-950"
+              className="min-h-11 px-4 rounded-xl text-xs font-semibold bg-accent text-accent-contrast"
             >
               Reset Filters
             </button>
           </div>
         ) : (
-          <div className="flex flex-col">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {filteredProjects.map((project) => (
               <ProjectCard
                 key={project._id || project.slug}
@@ -174,13 +174,13 @@ export default function ProjectsPage() {
         )}
 
         {/* Link to GitHub Repos */}
-        <div className="mt-16 p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-slate-900 text-white flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="mt-16 p-8 rounded-3xl border border-line bg-card text-fg flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 text-center md:text-left">
             <h2 className="text-xl font-bold flex items-center justify-center md:justify-start gap-2">
-              <Github className="w-5 h-5 text-cyan-400" />
+              <Github className="w-5 h-5 text-accent" />
               <span>Looking for raw code & open source repositories?</span>
             </h2>
-            <p className="text-sm text-slate-300 max-w-xl">
+            <p className="text-sm text-fg-muted max-w-xl">
               Explore public GitHub repositories, commit activity, and
               experimental scripts on my GitHub profile (@bob2056).
             </p>
@@ -190,7 +190,7 @@ export default function ProjectsPage() {
             href="https://github.com/bob2056"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 min-h-11 px-6 rounded-xl font-semibold text-sm bg-cyan-400 text-slate-950 hover:bg-cyan-300 transition-colors shrink-0"
+            className="inline-flex items-center gap-2 min-h-11 px-6 rounded-xl font-semibold text-sm bg-accent text-accent-contrast hover:bg-accent-hover transition-colors shrink-0"
           >
             <span>Visit GitHub Profile</span>
             <ArrowRight className="w-4 h-4" />

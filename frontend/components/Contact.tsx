@@ -18,6 +18,7 @@ import { CopyEmailButton } from "@/components/CopyEmailButton";
 
 interface ContactProps {
   isPageTitle?: boolean;
+  cvUrl?: string;
 }
 
 interface ContactError {
@@ -27,7 +28,7 @@ interface ContactError {
   };
 }
 
-export const Contact: React.FC<ContactProps> = ({ isPageTitle = false }) => {
+export const Contact: React.FC<ContactProps> = ({ isPageTitle = false, cvUrl }) => {
   const Title = isPageTitle ? "h1" : "h2";
   const PanelTitle = isPageTitle ? "h2" : "h3";
   const [formData, setFormData] = useState({
@@ -98,28 +99,27 @@ export const Contact: React.FC<ContactProps> = ({ isPageTitle = false }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-cyan-400 text-xs font-mono font-medium tracking-wider uppercase">
+          <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-mono font-medium tracking-wider uppercase">
             <Mail className="w-3.5 h-3.5" />
             <span>Get In Touch</span>
           </div>
-          <Title className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <Title className={`${isPageTitle ? 'heading-page' : 'heading-section'} text-fg`}>
             Let&apos;s Connect & Build Together
           </Title>
-          <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg">
-            Interested in Full-Stack PERN developer positions, AI/ML engineering
-            roles, or software development opportunities. Feel free to send a
+          <p className="text-fg-muted text-base sm:text-lg">
+            Interested in MERN Stack and junior full-stack positions, or software development opportunities. Feel free to send a
             message!
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 max-w-6xl mx-auto items-start">
           {/* Contact Details Card */}
-          <div className="lg:col-span-5 p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/70 space-y-8 shadow-sm">
+          <div className="lg:col-span-5 p-8 rounded-3xl border border-line/80 bg-card/80 space-y-8 shadow-sm">
             <div>
-              <PanelTitle className="text-xl font-bold text-slate-900 dark:text-white mb-2">
+              <PanelTitle className="text-xl font-bold text-fg mb-2">
                 Contact Information
               </PanelTitle>
-              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              <p className="text-sm text-fg-muted leading-relaxed">
                 I am actively seeking software development and engineering
                 opportunities. Reach out directly or connect through
                 professional networks.
@@ -128,18 +128,18 @@ export const Contact: React.FC<ContactProps> = ({ isPageTitle = false }) => {
 
             <div className="space-y-5">
               <div className="flex items-start space-x-4">
-                <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-slate-800 flex items-center justify-center text-indigo-600 dark:text-cyan-400 shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent shrink-0">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="text-xs font-mono text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                  <div className="text-xs font-mono text-fg-muted uppercase tracking-wider">
                     Email
                   </div>
                   <a
                     href={gmailComposeUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex min-h-11 items-center break-all text-sm font-medium text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors"
+                    className="flex min-h-11 items-center break-all text-sm font-medium text-fg hover:text-accent transition-colors"
                   >
                     {CONTACT_EMAIL}
                   </a>
@@ -148,14 +148,14 @@ export const Contact: React.FC<ContactProps> = ({ isPageTitle = false }) => {
               </div>
 
               <div className="flex items-start space-x-4">
-                <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-slate-800 flex items-center justify-center text-indigo-600 dark:text-cyan-400 shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent shrink-0">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="text-xs font-mono text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                  <div className="text-xs font-mono text-fg-muted uppercase tracking-wider">
                     Location
                   </div>
-                  <span className="text-sm font-medium text-slate-900 dark:text-white">
+                  <span className="text-sm font-medium text-fg">
                     Kathmandu, Nepal
                   </span>
                 </div>
@@ -163,8 +163,8 @@ export const Contact: React.FC<ContactProps> = ({ isPageTitle = false }) => {
             </div>
 
             {/* Social Links */}
-            <div className="pt-6 border-t border-slate-100 dark:border-slate-800">
-              <div className="text-xs font-mono text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-4">
+            <div className="pt-6 border-t border-line">
+              <div className="text-xs font-mono text-fg-muted uppercase tracking-wider mb-4">
                 Professional Networks
               </div>
               <div className="flex items-center gap-3">
@@ -172,11 +172,11 @@ export const Contact: React.FC<ContactProps> = ({ isPageTitle = false }) => {
                   href="https://github.com/bob2056"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 inline-flex items-center justify-center gap-2 min-h-11 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-400 transition-colors"
+                  className="flex-1 inline-flex items-center justify-center gap-2 min-h-11 px-4 rounded-xl border border-line bg-subtle text-xs font-semibold text-fg-muted hover:text-fg hover:border-line-strong transition-colors"
                 >
                   <Github className="w-4 h-4" />
                   <span>GitHub</span>
-                  <ExternalLink className="w-3 h-3 text-slate-400" />
+                  <ExternalLink className="w-3 h-3 text-fg-muted" />
                 </a>
 
                 <a
@@ -190,23 +190,28 @@ export const Contact: React.FC<ContactProps> = ({ isPageTitle = false }) => {
                   <ExternalLink className="w-3 h-3 opacity-60" />
                 </a>
               </div>
+              {cvUrl && !cvUrl.startsWith("[ADD") && (
+                <a href={cvUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-accent hover:underline">
+                  Download resume
+                </a>
+              )}
             </div>
           </div>
 
           {/* Contact Form */}
-          <div className="lg:col-span-7 p-8 sm:p-10 rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/70 shadow-sm">
-            <PanelTitle className="text-2xl font-bold text-slate-900 dark:text-white mb-6">
+          <div className="lg:col-span-7 p-8 sm:p-10 rounded-3xl border border-line/80 bg-card/80 shadow-sm">
+            <PanelTitle className="heading-sub text-fg mb-6">
               Send a Message
             </PanelTitle>
 
             {draftUrl && (
-              <p role="status" className="mb-4 text-sm text-slate-700 dark:text-slate-300">
+              <p role="status" className="mb-4 text-sm text-fg-muted">
                 {success && "Your message was saved, but the email notification did not go out. "}
                 <a
                   href={draftUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center font-semibold text-indigo-600 dark:text-cyan-400 underline"
+                  className="inline-flex min-h-11 items-center font-semibold text-accent underline"
                 >
                   Send it with Gmail instead
                 </a>
@@ -218,10 +223,10 @@ export const Contact: React.FC<ContactProps> = ({ isPageTitle = false }) => {
                 <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-500 flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
-                <p className="text-lg font-bold text-slate-900 dark:text-white">
+                <p className="text-lg font-bold text-fg">
                   Message Received!
                 </p>
-                <p className="text-sm text-slate-600 dark:text-slate-300">
+                <p className="text-sm text-fg-muted">
                   Your message has been sent. I will get back to you as soon as
                   possible.
                 </p>
@@ -235,7 +240,7 @@ export const Contact: React.FC<ContactProps> = ({ isPageTitle = false }) => {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
                 {error && (
-                  <div role="alert" className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-sm flex items-start gap-2.5">
+                  <div role="alert" className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-danger text-sm flex items-start gap-2.5">
                     <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
                     <span>{error}</span>
                   </div>
@@ -245,7 +250,7 @@ export const Contact: React.FC<ContactProps> = ({ isPageTitle = false }) => {
                   <div>
                     <label
                       htmlFor="name"
-                      className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-2"
+                      className="block text-xs font-mono font-medium text-fg-muted mb-2"
                     >
                       Your Name *
                     </label>
@@ -259,14 +264,14 @@ export const Contact: React.FC<ContactProps> = ({ isPageTitle = false }) => {
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="e.g. Jane Doe"
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 dark:focus:ring-cyan-500/50 transition-all text-sm"
+                      className="w-full px-4 py-3 rounded-xl border border-line bg-background text-fg placeholder:text-fg-muted focus:outline-none focus:ring-2 focus:ring-accent/50 transition-all text-sm"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="email"
-                      className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-2"
+                      className="block text-xs font-mono font-medium text-fg-muted mb-2"
                     >
                       Email Address *
                     </label>
@@ -279,7 +284,7 @@ export const Contact: React.FC<ContactProps> = ({ isPageTitle = false }) => {
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="jane@example.com"
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 dark:focus:ring-cyan-500/50 transition-all text-sm"
+                      className="w-full px-4 py-3 rounded-xl border border-line bg-background text-fg placeholder:text-fg-muted focus:outline-none focus:ring-2 focus:ring-accent/50 transition-all text-sm"
                     />
                   </div>
                 </div>
@@ -287,7 +292,7 @@ export const Contact: React.FC<ContactProps> = ({ isPageTitle = false }) => {
                 <div>
                   <label
                     htmlFor="subject"
-                    className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-2"
+                    className="block text-xs font-mono font-medium text-fg-muted mb-2"
                   >
                     Subject *
                   </label>
@@ -300,14 +305,14 @@ export const Contact: React.FC<ContactProps> = ({ isPageTitle = false }) => {
                     value={formData.subject}
                     onChange={handleChange}
                     placeholder="Junior Developer Opportunity / Inquiry"
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 dark:focus:ring-cyan-500/50 transition-all text-sm"
+                    className="w-full px-4 py-3 rounded-xl border border-line bg-background text-fg placeholder:text-fg-muted focus:outline-none focus:ring-2 focus:ring-accent/50 transition-all text-sm"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="message"
-                    className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-2"
+                    className="block text-xs font-mono font-medium text-fg-muted mb-2"
                   >
                     Message *
                   </label>
@@ -321,14 +326,14 @@ export const Contact: React.FC<ContactProps> = ({ isPageTitle = false }) => {
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Write your message or inquiry here..."
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 dark:focus:ring-cyan-500/50 transition-all text-sm resize-none"
+                    className="w-full px-4 py-3 rounded-xl border border-line bg-background text-fg placeholder:text-fg-muted focus:outline-none focus:ring-2 focus:ring-accent/50 transition-all text-sm resize-none"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm bg-indigo-600 dark:bg-cyan-500 text-white dark:text-slate-950 hover:bg-indigo-700 dark:hover:bg-cyan-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm bg-accent text-accent-contrast hover:bg-accent-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                 >
                   {loading ? (
                     <>

@@ -15,7 +15,7 @@ const SECTION_HELP: Record<AdminTab, { title: string; text: string }> = {
   },
   skills: {
     title: 'What you can do',
-    text: 'Skills are grouped by category on the home and skills pages. The level (0 to 100) sets the length of each bar.',
+    text: 'Skills are grouped by category on the home and skills pages.',
   },
   messages: {
     title: 'People who contacted you',
@@ -51,21 +51,21 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({ projects, skills, 
             type="button"
             onClick={() => onSelect(tab)}
             aria-pressed={activeTab === tab}
-            className={`group text-left p-4 rounded-2xl border bg-white dark:bg-slate-900 transition-colors cursor-pointer hover:border-indigo-500 dark:hover:border-cyan-500 ${
-              activeTab === tab ? 'border-indigo-500 dark:border-cyan-500' : 'border-slate-200 dark:border-slate-800'
+            className={`group text-left p-4 rounded-2xl border bg-card transition-colors cursor-pointer hover:border-accent ${
+              activeTab === tab ? 'border-accent' : 'border-line'
             }`}
           >
-            <span className="flex items-center justify-between text-sm font-semibold text-slate-600 dark:text-slate-300">
+            <span className="flex items-center justify-between text-sm font-semibold text-fg-muted">
               {label}
-              <Icon className="w-4 h-4 text-indigo-600 dark:text-cyan-400" aria-hidden="true" />
+              <Icon className="w-4 h-4 text-accent" aria-hidden="true" />
             </span>
             <span className="mt-2 flex items-baseline gap-2">
-              <span className="text-3xl font-extrabold text-slate-900 dark:text-white">{value}</span>
-              <span className={`text-xs ${tab === 'messages' && unread ? 'font-semibold text-amber-700 dark:text-amber-300' : 'text-slate-500 dark:text-slate-400'}`}>
+              <span className="text-3xl font-extrabold text-fg">{value}</span>
+              <span className={`text-xs ${tab === 'messages' && unread ? 'font-semibold text-warning' : 'text-fg-muted'}`}>
                 {detail}
               </span>
             </span>
-            <span className="mt-3 flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-cyan-400">
+            <span className="mt-3 flex items-center gap-1 text-xs font-semibold text-accent">
               {action}
               <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </span>
@@ -73,17 +73,17 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({ projects, skills, 
         ))}
       </div>
 
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl border border-line bg-card">
         <div className="max-w-2xl" aria-live="polite">
-          <h2 className="text-sm font-bold text-slate-900 dark:text-white">{help.title}</h2>
-          <p className="text-sm text-slate-600 dark:text-slate-400">{help.text}</p>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Saved changes reach your site within about a minute.</p>
+          <h2 className="text-sm font-bold text-fg">{help.title}</h2>
+          <p className="text-sm text-fg-muted">{help.text}</p>
+          <p className="mt-1 text-xs text-fg-muted">Saved changes reach your site within about a minute.</p>
         </div>
         <a
           href="/"
           target="_blank"
           rel="noreferrer"
-          className="inline-flex shrink-0 items-center justify-center gap-2 min-h-11 px-4 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:border-indigo-500 dark:hover:border-cyan-500"
+          className="inline-flex shrink-0 items-center justify-center gap-2 min-h-11 px-4 rounded-xl border border-line text-sm font-semibold text-fg-muted hover:border-accent"
         >
           View your site <ExternalLink className="w-4 h-4" aria-hidden="true" />
         </a>

@@ -30,11 +30,11 @@ export const ProjectImage: React.FC<ProjectImageProps> = ({ src, title, technolo
       <div aria-hidden="true" className="absolute inset-0 flex flex-col justify-end gap-2 overflow-hidden px-5 pb-5">
         <div className="bg-grid absolute inset-0" />
         {repo && (
-          <span className="relative break-all font-mono text-sm font-bold text-slate-900 dark:text-white">
+          <span className="relative break-all font-mono text-sm font-bold text-fg">
             {repo}
           </span>
         )}
-        <span className="relative truncate font-mono text-xs text-indigo-600 dark:text-cyan-400">
+        <span className="relative truncate font-mono text-xs text-accent">
           {technologies.slice(0, 3).join(" / ")}
         </span>
       </div>

@@ -3,17 +3,18 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Profile } from '@/types';
 import { gmailComposeUrl } from '@/lib/utils';
+import { API_URL } from '@/lib/apiUrl';
 
 interface HeroProps {
   profile: Profile;
 }
 
-const BUTTON = 'inline-flex min-h-12 items-center rounded-lg px-5 text-sm font-semibold transition-colors border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-indigo-500 dark:hover:border-cyan-500';
+const BUTTON = 'inline-flex min-h-12 items-center rounded-lg px-5 text-sm font-semibold transition-colors border border-line-strong text-fg hover:border-accent';
 
 export const Hero: React.FC<HeroProps> = ({ profile }) => {
   const name = profile.fullName || 'Bibhav Pokharel';
   const uploaded = profile.profileImage?.startsWith('/uploads');
-  const apiOrigin = process.env.NEXT_PUBLIC_API_URL?.replace(/\/api\/?$/, '') || 'http://localhost:5000';
+  const apiOrigin = API_URL.replace(/\/api\/?$/, '');
   const hasCv = profile.cvUrl && profile.cvUrl !== '[ADD YOUR CV]';
 
   return (
@@ -22,21 +23,21 @@ export const Hero: React.FC<HeroProps> = ({ profile }) => {
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col lg:flex-row lg:items-center gap-12">
         <div className="flex-1 min-w-0 space-y-5">
-          <p className="font-mono text-xs sm:text-sm text-emerald-700 dark:text-emerald-400">
-            <span aria-hidden="true">● </span>Open to Full-Stack PERN &amp; AI/ML Roles
+          <p className="font-mono text-xs sm:text-sm text-success">
+            <span aria-hidden="true">● </span>Open to MERN Stack &amp; Junior Full-Stack Roles
           </p>
-          <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight leading-[1.05] text-slate-900 dark:text-white">
-            Hi, I&apos;m <span className="text-indigo-600 dark:text-cyan-400">{name}</span>
+          <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight leading-[1.05] text-fg">
+            Hi, I&apos;m <span className="text-accent">{name}</span>
           </h1>
-          <h2 className="text-xl font-semibold text-slate-800 dark:text-slate-200">
-            Advanced Computing Student | Full-Stack PERN &amp; AI/ML Developer
+          <h2 className="text-xl font-semibold text-fg">
+            Junior Full-Stack Developer | MERN Stack
           </h2>
-          <p className="max-w-2xl leading-relaxed text-slate-600 dark:text-slate-400">
-            MSc Advanced Computing student at Keele University / British College and BSc CSIT graduate.
-            Specializing in scalable full-stack PERN applications (React, Next.js, Node.js, Express, PostgreSQL, TypeScript) and applied AI / Machine Learning solutions in Python.
+          <p className="max-w-2xl leading-relaxed text-fg-muted">
+            MSc Advanced Computer Science (Distinction, Keele University) and BSc CSIT graduate with Python/Odoo internship experience.
+            I build full-stack web applications with React, Next.js, Node.js, Express, PostgreSQL and TypeScript.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
-            <Link href="/projects" className="inline-flex min-h-12 items-center rounded-lg px-5 text-sm font-semibold transition-colors bg-indigo-600 dark:bg-cyan-500 text-white dark:text-slate-950 hover:bg-indigo-700 dark:hover:bg-cyan-400">
+            <Link href="/projects" className="inline-flex min-h-12 items-center rounded-lg px-5 text-sm font-semibold transition-colors bg-accent text-accent-contrast hover:bg-accent-hover">
               View Projects
             </Link>
             <a href={gmailComposeUrl()} target="_blank" rel="noopener noreferrer" className={BUTTON}>
@@ -44,6 +45,9 @@ export const Hero: React.FC<HeroProps> = ({ profile }) => {
             </a>
             <a href={profile.githubUrl || 'https://github.com/bob2056'} target="_blank" rel="noopener noreferrer" className={BUTTON}>
               GitHub
+            </a>
+            <a href={profile.linkedinUrl || 'https://www.linkedin.com/in/bibhav-pokharel-47669a31a/'} target="_blank" rel="noopener noreferrer" className={BUTTON}>
+              LinkedIn
             </a>
             {hasCv && (
               <a href={profile.cvUrl} target="_blank" rel="noopener noreferrer" className={BUTTON}>
@@ -54,7 +58,7 @@ export const Hero: React.FC<HeroProps> = ({ profile }) => {
         </div>
 
         <figure className="w-full max-w-[340px] shrink-0">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-line bg-muted">
             <Image
               src={uploaded ? `${apiOrigin}${profile.profileImage}` : profile.profileImage || '/profile.jpg'}
               alt={name}
@@ -65,7 +69,7 @@ export const Hero: React.FC<HeroProps> = ({ profile }) => {
               className="object-cover"
             />
           </div>
-          <figcaption className="mt-2 font-mono text-xs text-slate-500 dark:text-slate-400">
+          <figcaption className="mt-2 font-mono text-xs text-fg-muted">
             {profile.location || 'Kathmandu, Nepal / Keele, UK'}
           </figcaption>
         </figure>

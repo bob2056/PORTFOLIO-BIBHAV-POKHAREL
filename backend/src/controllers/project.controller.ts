@@ -11,7 +11,7 @@ export const DEFAULT_PROJECTS: Partial<IProject>[] = [
       'E-commerce web app with a Next.js storefront and admin panel on a TypeScript / Express API.',
     fullDescription:
       'A full-stack e-commerce project: a Next.js storefront and admin panel for brands, categories and banners, backed by a TypeScript / Express API with JWT authentication, role-based access, image uploads and real-time chat over Socket.IO.',
-    technologies: ['Next.js', 'React', 'TypeScript', 'Express', 'PostgreSQL', 'Socket.IO', 'Tailwind CSS'],
+    technologies: ['Next.js', 'React', 'TypeScript', 'Express', 'MongoDB', 'PostgreSQL', 'Socket.IO', 'Tailwind CSS'],
     category: 'Full Stack',
     image: '',
     githubUrl: 'https://github.com/bob2056/Ecommerce-simple-crud-app',

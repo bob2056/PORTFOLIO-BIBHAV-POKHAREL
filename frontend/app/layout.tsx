@@ -21,14 +21,14 @@ const SITE_URL = 'https://portfolio-bibhav-pokharel.vercel.app';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Bibhav Pokharel | Full-Stack Developer & Advanced Computing Student',
+  title: 'Bibhav Pokharel | Junior Full-Stack Developer',
   description:
-    'Personal portfolio of Bibhav Pokharel, MSc Advanced Computing student at Keele University / British College & BSc CSIT graduate. Aspiring software developer and full-stack engineer.',
+    'Portfolio of Bibhav Pokharel, Junior Full-Stack Developer (MERN Stack), MSc Advanced Computer Science with Distinction from Keele University and BSc CSIT graduate.',
   keywords: [
     'Bibhav Pokharel',
-    'Advanced Computing',
+    'Advanced Computer Science',
     'Keele University',
-    'British College',
+    'British International College',
     'Software Developer',
     'Full Stack Developer',
     'React',
@@ -36,10 +36,8 @@ export const metadata: Metadata = {
     'Node.js',
     'Express',
     'PostgreSQL',
-    'PERN Stack',
+    'MERN Stack',
     'TypeScript',
-    'AI / ML',
-    'Machine Learning',
   ],
   authors: [{ name: 'Bibhav Pokharel' }],
   creator: 'Bibhav Pokharel',
@@ -47,7 +45,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: SITE_URL,
-    title: 'Bibhav Pokharel | Full-Stack Developer & Advanced Computing Student',
+    title: 'Bibhav Pokharel | Junior Full-Stack Developer',
     description:
       'Explore projects, skills, education, and GitHub repositories of Bibhav Pokharel.',
     siteName: 'Bibhav Pokharel Portfolio',
@@ -57,7 +55,7 @@ export const metadata: Metadata = {
     card: 'summary',
     title: 'Bibhav Pokharel | Full-Stack Developer',
     description:
-      'MSc Advanced Computing student & aspiring software developer.',
+      'MERN Stack. MSc Advanced Computer Science with Distinction.',
   },
 };
 
@@ -69,7 +67,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark scroll-smooth" data-scroll-behavior="smooth">
       <body
-        className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 selection:bg-indigo-500 selection:text-white transition-colors duration-200`}
+        className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased min-h-screen bg-background text-fg selection:bg-accent selection:text-accent-contrast transition-colors duration-200`}
       >
         <div className="relative min-h-screen flex flex-col justify-between">
           <Navbar />

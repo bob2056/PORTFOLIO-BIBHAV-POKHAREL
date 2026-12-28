@@ -20,6 +20,7 @@ const PAGES = [
   ["Skills", "/skills"],
   ["Projects", "/projects"],
   ["Experience", "/experience"],
+  ["Education", "/education"],
   ["Contact", "/contact"],
 ];
 
@@ -110,7 +111,7 @@ export const CommandPalette: React.FC = () => {
         // A click on the backdrop targets the dialog element itself
         if (e.target === e.currentTarget) e.currentTarget.close();
       }}
-      className="mx-auto mt-[12vh] w-[min(36rem,calc(100%-2rem))] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-0 text-slate-900 dark:text-slate-100 backdrop:bg-slate-950/70"
+      className="mx-auto mt-[12vh] w-[min(36rem,calc(100%-2rem))] rounded-xl border border-line bg-card p-0 text-fg backdrop:bg-slate-950/70"
     >
       <input
         autoFocus
@@ -127,7 +128,7 @@ export const CommandPalette: React.FC = () => {
           setActiveIndex(0);
         }}
         onKeyDown={onInputKeyDown}
-        className="w-full border-b border-slate-200 dark:border-slate-700 bg-transparent px-4 py-4 text-sm outline-none"
+        className="w-full border-b border-line bg-transparent px-4 py-4 text-sm outline-none"
       />
       <ul id="command-list" role="listbox" aria-label="Results" className="max-h-80 overflow-y-auto p-2">
         {matches.map((command, i) => (
@@ -139,18 +140,18 @@ export const CommandPalette: React.FC = () => {
             onClick={() => run(command)}
             onMouseMove={() => setActiveIndex(i)}
             className={`flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-lg px-3 text-sm ${
-              i === activeIndex ? "bg-slate-100 dark:bg-slate-800" : ""
+              i === activeIndex ? "bg-muted" : ""
             }`}
           >
             <span>{command.label}</span>
-            <span className="text-xs font-mono text-slate-500 dark:text-slate-400">{command.group}</span>
+            <span className="text-xs font-mono text-fg-muted">{command.group}</span>
           </li>
         ))}
         {matches.length === 0 && (
-          <li className="px-3 py-4 text-sm text-slate-500 dark:text-slate-400">No results</li>
+          <li className="px-3 py-4 text-sm text-fg-muted">No results</li>
         )}
       </ul>
-      <p role="status" className="px-4 pb-3 text-xs font-mono text-slate-600 dark:text-slate-300 empty:hidden">
+      <p role="status" className="px-4 pb-3 text-xs font-mono text-fg-muted empty:hidden">
         {notice}
       </p>
     </dialog>

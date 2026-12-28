@@ -6,25 +6,67 @@
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --color-background: var(--background);
+  --color-subtle: var(--subtle);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-fg: var(--foreground);
+  --color-fg-muted: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-contrast: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+}
+
+/* Heading levels: one page title, then sections, then sub-sections */
+@utility heading-page {
+  @apply text-4xl sm:text-5xl font-extrabold tracking-tight;
+}
+@utility heading-section {
+  @apply text-3xl sm:text-4xl font-extrabold tracking-tight;
+}
+@utility heading-sub {
+  @apply text-2xl font-bold tracking-tight;
 }
 
 @layer base {
   :root {
     --background: #f8fafc;
-    --foreground: #0f172a;
+    --subtle: #f1f5f9;
     --card: #ffffff;
-    --card-foreground: #0f172a;
+    --muted: #e9eef5;
     --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --foreground: #0f172a;
+    --muted-foreground: #475569;
     --accent: #4f46e5;
+    --accent-hover: #4338ca;
+    --accent-foreground: #ffffff;
+    --success: #047857;
+    --danger: #b91c1c;
+    --warning: #b45309;
   }
 
   .dark {
-    --background: #020617;
-    --foreground: #f8fafc;
-    --card: #0f172a;
-    --card-foreground: #f8fafc;
-    --border: #1e293b;
-    --accent: #22d3ee;
+    --background: #101114;
+    --subtle: #15171c;
+    --card: #191b21;
+    --muted: #23262e;
+    --border: #2a2e37;
+    --border-strong: #3b404c;
+    --foreground: #f4f5f7;
+    --muted-foreground: #a7adbb;
+    --accent: #818cf8;
+    --accent-hover: #a5b4fc;
+    --accent-foreground: #101114;
+    --success: #34d399;
+    --danger: #f87171;
+    --warning: #fbbf24;
   }
 
   html {
@@ -81,8 +123,8 @@
   border-radius: 9999px;
 }
 .dark ::-webkit-scrollbar-thumb {
-  background: rgba(51, 65, 85, 0.6);
+  background: var(--border-strong);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(99, 102, 241, 0.6);
+  background: var(--accent);
 }

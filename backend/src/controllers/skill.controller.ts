@@ -2,46 +2,40 @@ import { Request, Response, NextFunction } from 'express';
 import { Skill, ISkill, SkillCategory } from '../models/Skill';
 
 export const DEFAULT_SKILLS: Partial<ISkill>[] = [
-  // Frontend
-  { name: 'React', category: 'Frontend', level: 90, icon: 'react', order: 1 },
-  { name: 'Next.js', category: 'Frontend', level: 85, icon: 'nextjs', order: 2 },
-  { name: 'TypeScript', category: 'Frontend', level: 85, icon: 'typescript', order: 3 },
-  { name: 'JavaScript', category: 'Frontend', level: 90, icon: 'javascript', order: 4 },
-  { name: 'Tailwind CSS', category: 'Frontend', level: 90, icon: 'tailwind', order: 5 },
-  { name: 'HTML5 & CSS3', category: 'Frontend', level: 95, icon: 'html', order: 6 },
-
-  // Backend
-  { name: 'Node.js', category: 'Backend', level: 88, icon: 'nodejs', order: 1 },
-  { name: 'Express.js', category: 'Backend', level: 88, icon: 'express', order: 2 },
-  { name: 'Python', category: 'Backend', level: 85, icon: 'python', order: 3 },
-  { name: 'Flask / FastAPI', category: 'Backend', level: 82, icon: 'flask', order: 4 },
-  { name: 'REST & API Architecture', category: 'Backend', level: 88, icon: 'api', order: 5 },
-
-  // Database
-  { name: 'PostgreSQL / SQL', category: 'Database', level: 82, icon: 'postgresql', order: 1 },
-
-  // Programming
-  { name: 'JavaScript (ES6+)', category: 'Programming', level: 92, icon: 'javascript', order: 1 },
-  { name: 'TypeScript', category: 'Programming', level: 86, icon: 'typescript', order: 2 },
-  { name: 'Python', category: 'Programming', level: 88, icon: 'python', order: 3 },
-  { name: 'Java', category: 'Programming', level: 75, icon: 'java', order: 4 },
-
-  // AI / ML
-  { name: 'Machine Learning', category: 'AI / Machine Learning', level: 80, icon: 'brain', order: 1 },
-  { name: 'Scikit-learn', category: 'AI / Machine Learning', level: 82, icon: 'scikit', order: 2 },
-  { name: 'TensorFlow', category: 'AI / Machine Learning', level: 72, icon: 'tensorflow', order: 3 },
-  { name: 'NLP & LLM Integrations', category: 'AI / Machine Learning', level: 78, icon: 'nlp', order: 4 },
-
-  // Tools
-  { name: 'Git & GitHub', category: 'Tools', level: 90, icon: 'git', order: 1 },
-  { name: 'VS Code', category: 'Tools', level: 95, icon: 'vscode', order: 2 },
-  { name: 'Postman', category: 'Tools', level: 88, icon: 'postman', order: 3 },
-  { name: 'Docker', category: 'Tools', level: 75, icon: 'docker', order: 4 },
-
-  // DevOps
-  { name: 'Docker & Containers', category: 'DevOps', level: 75, icon: 'docker', order: 1 },
-  { name: 'Linux / Bash Scripting', category: 'DevOps', level: 80, icon: 'linux', order: 2 },
-  { name: 'CI/CD & Cloud Basics', category: 'DevOps', level: 72, icon: 'cloud', order: 3 },
+  { name: 'React', category: 'Frontend', level: 80, icon: 'code', order: 1 },
+  { name: 'Next.js', category: 'Frontend', level: 80, icon: 'code', order: 2 },
+  { name: 'Tailwind CSS', category: 'Frontend', level: 80, icon: 'code', order: 3 },
+  { name: 'shadcn/ui', category: 'Frontend', level: 80, icon: 'code', order: 4 },
+  { name: 'Responsive Web Design', category: 'Frontend', level: 80, icon: 'code', order: 5 },
+  { name: 'Node.js', category: 'Backend', level: 80, icon: 'code', order: 1 },
+  { name: 'Express.js', category: 'Backend', level: 80, icon: 'code', order: 2 },
+  { name: 'RESTful APIs', category: 'Backend', level: 80, icon: 'code', order: 3 },
+  { name: 'API Integration', category: 'Backend', level: 80, icon: 'code', order: 4 },
+  { name: 'Middleware', category: 'Backend', level: 80, icon: 'code', order: 5 },
+  { name: 'CRUD', category: 'Backend', level: 80, icon: 'code', order: 6 },
+  { name: 'Axios', category: 'Backend', level: 80, icon: 'code', order: 7 },
+  { name: 'JWT Authentication', category: 'Backend', level: 80, icon: 'code', order: 8 },
+  { name: 'Role-Based Access Control', category: 'Backend', level: 80, icon: 'code', order: 9 },
+  { name: 'Socket.IO', category: 'Backend', level: 80, icon: 'code', order: 10 },
+  { name: 'File Uploads', category: 'Backend', level: 80, icon: 'code', order: 11 },
+  { name: 'Email Integration', category: 'Backend', level: 80, icon: 'code', order: 12 },
+  { name: 'Validation & Error Handling', category: 'Backend', level: 80, icon: 'code', order: 13 },
+  { name: 'CMS Development', category: 'Backend', level: 80, icon: 'code', order: 14 },
+  { name: 'PostgreSQL', category: 'Database', level: 80, icon: 'code', order: 1 },
+  { name: 'MongoDB', category: 'Database', level: 80, icon: 'code', order: 2 },
+  { name: 'Mongoose', category: 'Database', level: 80, icon: 'code', order: 3 },
+  { name: 'Database Design', category: 'Database', level: 80, icon: 'code', order: 4 },
+  { name: 'JavaScript', category: 'Programming', level: 80, icon: 'code', order: 1 },
+  { name: 'TypeScript', category: 'Programming', level: 80, icon: 'code', order: 2 },
+  { name: 'Python', category: 'Programming', level: 80, icon: 'code', order: 3 },
+  { name: 'HTML5 & CSS3', category: 'Programming', level: 80, icon: 'code', order: 4 },
+  { name: 'Git & GitHub', category: 'Tools', level: 80, icon: 'code', order: 1 },
+  { name: 'Linux', category: 'Tools', level: 80, icon: 'code', order: 2 },
+  { name: 'Postman', category: 'Tools', level: 80, icon: 'code', order: 3 },
+  { name: 'npm', category: 'Tools', level: 80, icon: 'code', order: 4 },
+  { name: 'Vercel', category: 'Tools', level: 80, icon: 'code', order: 5 },
+  { name: 'Odoo', category: 'Tools', level: 80, icon: 'code', order: 6 },
+  { name: 'AI API Integration', category: 'AI / Machine Learning', level: 80, icon: 'code', order: 1 },
 ];
 
 // GET /api/skills

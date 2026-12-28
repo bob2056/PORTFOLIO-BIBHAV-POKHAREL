@@ -31,7 +31,7 @@ export const CopyEmailButton: React.FC = () => {
     <button
       type="button"
       onClick={copy}
-      className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 px-3 text-xs font-mono text-slate-600 dark:text-slate-300 hover:border-indigo-500 dark:hover:border-cyan-500 transition-colors cursor-pointer"
+      className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line px-3 text-xs font-mono text-fg-muted hover:border-accent transition-colors cursor-pointer"
     >
       <Icon className="w-3.5 h-3.5" />
       <span aria-live="polite">{LABELS[status]}</span>

@@ -27,7 +27,7 @@ export default async function HomePage() {
       <Skills skills={skills} compact />
 
       {/* Experience and education, side by side */}
-      <section className="border-t border-slate-200 dark:border-slate-800 py-14">
+      <section className="border-t border-line py-14">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-10">
           <Experience compact />
           <Education compact />
@@ -35,7 +35,7 @@ export default async function HomePage() {
       </section>
 
       {/* Contact */}
-      <ContactDraft />
+      <ContactDraft cvUrl={profile.cvUrl} />
     </div>
   );
 }

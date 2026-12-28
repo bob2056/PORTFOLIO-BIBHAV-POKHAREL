@@ -29,7 +29,8 @@ app.use(
   }),
 );
 
-const clientUrl = process.env.CLIENT_URL || "http://localhost:3000";
+// Browsers send the origin without a trailing slash
+const clientUrl = (process.env.CLIENT_URL || "http://localhost:3000").replace(/\/+$/, "");
 app.use(
   cors({
     origin: [clientUrl, "http://localhost:3000", "http://127.0.0.1:3000"],

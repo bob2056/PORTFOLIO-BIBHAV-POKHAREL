@@ -1,6 +1,9 @@
 {
   "name": "bibhav-portfolio-backend",
   "version": "1.0.0",
+  "engines": {
+    "node": "24.x"
+  },
   "description": "Backend API for Bibhav Pokharel's Personal Portfolio",
   "main": "dist/server.js",
   "scripts": {

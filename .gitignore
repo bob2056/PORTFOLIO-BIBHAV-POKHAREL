@@ -10,9 +10,8 @@ out/
 
 # Environment
 .env
-.env.local
-.env.production
-.env.staging
+.env.*
+!.env.example
 
 # Uploads & Temp
 backend/uploads/*

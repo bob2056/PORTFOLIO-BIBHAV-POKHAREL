@@ -4,9 +4,9 @@ import {
   FALLBACK_SKILLS,
   FALLBACK_REPOS,
 } from '@/lib/utils';
+import { API_URL } from '@/lib/apiUrl';
 import { Profile, Project, Skill, GitHubRepo } from '@/types';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
 
 // Server-side fetch that falls back to the built-in copy when the API is slow or offline
 async function fromApi<T>(path: string, fallback: T, revalidate = 60): Promise<T> {

@@ -12,6 +12,7 @@ import { FALLBACK_PROJECTS, formatDate } from '@/lib/utils';
 import { Project } from '@/types';
 import { ProjectCard } from '@/components/ProjectCard';
 import { ProjectImage } from '@/components/ProjectImage';
+import { API_URL } from '@/lib/apiUrl';
 
 interface ProjectDetailPageProps {
   params: Promise<{
@@ -20,10 +21,9 @@ interface ProjectDetailPageProps {
 }
 
 async function getProject(slug: string): Promise<Project | null> {
-  const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
 
   try {
-    const res = await fetch(`${apiUrl}/projects/${slug}`, {
+    const res = await fetch(`${API_URL}/projects/${slug}`, {
       next: { revalidate: 60 },
       signal: AbortSignal.timeout(1500),
     });
@@ -87,7 +87,7 @@ export default async function ProjectDetailPage({
         <div className="mb-8">
           <Link
             href="/projects"
-            className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors"
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-fg-muted hover:text-accent transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to All Projects</span>
@@ -97,33 +97,33 @@ export default async function ProjectDetailPage({
         {/* Project Header */}
         <div className="space-y-4 mb-8">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="px-3 py-1 rounded-md text-xs font-mono font-semibold bg-indigo-500/10 text-indigo-600 dark:text-cyan-400 border border-indigo-500/20">
+            <span className="px-3 py-1 rounded-md text-xs font-mono font-semibold bg-accent/10 text-accent border border-accent/20">
               {project.category}
             </span>
             {project.featured && (
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-md text-xs font-mono font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-md text-xs font-mono font-semibold bg-card text-warning border border-amber-500/40">
                 <Sparkles className="w-3.5 h-3.5" />
                 Featured Project
               </span>
             )}
             {project.createdAt && (
-              <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">
+              <span className="text-xs text-fg-muted font-mono">
                 {formatDate(project.createdAt)}
               </span>
             )}
           </div>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <h1 className="heading-section text-fg">
             {project.title}
           </h1>
 
-          <p className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
+          <p className="text-lg text-fg-muted leading-relaxed max-w-3xl">
             {project.shortDescription}
           </p>
         </div>
 
         {/* Hero Image */}
-        <div className="relative aspect-[16/9] w-full rounded-3xl overflow-hidden border border-slate-200/80 dark:border-slate-800/80 bg-slate-100 dark:bg-slate-800/50 mb-12">
+        <div className="relative aspect-[16/9] w-full rounded-3xl overflow-hidden border border-line/80 bg-muted mb-12">
           <ProjectImage
             key={project.image}
             src={project.image}
@@ -142,9 +142,9 @@ export default async function ProjectDetailPage({
               ['Trade-off / result', project.tradeoff],
             ].map(([term, text]) =>
               text ? (
-                <div key={term} className="rounded-xl border border-slate-200 dark:border-slate-800 p-5">
-                  <dt className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">{term}</dt>
-                  <dd className="mt-2 text-sm text-slate-700 dark:text-slate-300">{text}</dd>
+                <div key={term} className="rounded-xl border border-line p-5">
+                  <dt className="text-xs font-mono uppercase tracking-wider text-fg-muted">{term}</dt>
+                  <dd className="mt-2 text-sm text-fg-muted">{text}</dd>
                 </div>
               ) : null,
             )}
@@ -152,16 +152,16 @@ export default async function ProjectDetailPage({
         )}
 
         {/* Action Links & Tech Stack Bar */}
-        <div className="p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/60 mb-12 flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-sm">
+        <div className="p-6 sm:p-8 rounded-3xl border border-line/80 bg-card/70 mb-12 flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-sm">
           <div className="space-y-2">
-            <span className="text-xs font-mono text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
+            <span className="text-xs font-mono text-fg-muted uppercase tracking-wider block">
               Technologies Used
             </span>
             <div className="flex flex-wrap gap-2">
               {project.technologies.map((tech, i) => (
                 <span
                   key={i}
-                  className="px-3 py-1 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700"
+                  className="px-3 py-1 rounded-lg text-xs font-mono font-medium bg-muted text-fg border border-line"
                 >
                   {tech}
                 </span>
@@ -175,7 +175,7 @@ export default async function ProjectDetailPage({
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 min-h-11 px-5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white text-sm font-semibold hover:border-slate-400 transition-colors shadow-sm"
+                className="inline-flex items-center gap-2 min-h-11 px-5 rounded-xl border border-line bg-card text-fg text-sm font-semibold hover:border-line-strong transition-colors shadow-sm"
               >
                 <Github className="w-4 h-4" />
                 <span>Source Code</span>
@@ -187,7 +187,7 @@ export default async function ProjectDetailPage({
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 min-h-11 px-5 rounded-xl font-semibold text-sm bg-indigo-600 dark:bg-cyan-500 text-white dark:text-slate-950 hover:opacity-95 transition-opacity"
+                className="inline-flex items-center gap-2 min-h-11 px-5 rounded-xl font-semibold text-sm bg-accent text-accent-contrast hover:opacity-95 transition-opacity"
               >
                 <span>Live Demo</span>
                 <ExternalLink className="w-4 h-4" />
@@ -197,8 +197,8 @@ export default async function ProjectDetailPage({
         </div>
 
         {/* Detailed Narrative */}
-        <div className="prose dark:prose-invert max-w-none space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed mb-16 p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/60">
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div className="prose dark:prose-invert max-w-none space-y-6 text-fg-muted leading-relaxed mb-16 p-8 rounded-3xl border border-line/80 bg-card/70">
+          <h2 className="heading-sub text-fg border-b border-line pb-4">
             Architecture & Implementation Overview
           </h2>
           <div className="whitespace-pre-line text-base leading-relaxed">
@@ -208,8 +208,8 @@ export default async function ProjectDetailPage({
 
         {/* Related Projects */}
         {relatedProjects.length > 0 && (
-          <div className="pt-12 border-t border-slate-200 dark:border-slate-800">
-            <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-8">
+          <div className="pt-12 border-t border-line">
+            <h2 className="heading-sub text-fg mb-8">
               Explore Other Projects
             </h2>
             <div className="flex flex-col">

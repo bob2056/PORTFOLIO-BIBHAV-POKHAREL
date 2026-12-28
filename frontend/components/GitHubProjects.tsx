@@ -76,16 +76,16 @@ export const GitHubProjects: React.FC<GitHubProjectsProps> = ({
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-6">
           <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-slate-900/10 dark:bg-slate-800 text-slate-800 dark:text-cyan-400 text-xs font-mono font-medium tracking-wider uppercase border border-slate-200 dark:border-slate-700">
+            <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-mono font-medium tracking-wider uppercase border border-line">
               <Github className="w-3.5 h-3.5" />
               <span>Open Source & Public Repositories</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            <h2 className="heading-section text-fg">
               GitHub Activity
             </h2>
-            <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg">
+            <p className="text-fg-muted text-base sm:text-lg">
               Live public repositories fetched directly from GitHub (
-              <span className="font-mono text-indigo-600 dark:text-cyan-400 font-semibold">
+              <span className="font-mono text-accent font-semibold">
                 @bob2056
               </span>
               ).
@@ -96,7 +96,7 @@ export const GitHubProjects: React.FC<GitHubProjectsProps> = ({
             href="https://github.com/bob2056"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 min-h-11 px-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm font-semibold text-slate-800 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-cyan-400 hover:border-indigo-400 dark:hover:border-cyan-500/50 transition-all self-start md:self-auto shadow-sm"
+            className="inline-flex items-center gap-2 min-h-11 px-5 rounded-xl border border-line bg-card text-sm font-semibold text-fg hover:text-accent hover:border-accent transition-all self-start md:self-auto shadow-sm"
           >
             <Github className="w-4 h-4" />
             <span>Follow on GitHub</span>
@@ -106,7 +106,7 @@ export const GitHubProjects: React.FC<GitHubProjectsProps> = ({
 
         {/* Notice if fallback is used */}
         {error && (
-          <div className="mb-8 p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-700 dark:text-amber-400 text-xs flex items-center gap-2 font-mono">
+          <div className="mb-8 p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-warning text-xs flex items-center gap-2 font-mono">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{error}</span>
           </div>
@@ -123,8 +123,8 @@ export const GitHubProjects: React.FC<GitHubProjectsProps> = ({
                 aria-pressed={isActive}
                 className={`min-h-11 px-3.5 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 border ${
                   isActive
-                    ? 'bg-slate-900 text-white border-slate-900 dark:bg-cyan-500 dark:text-slate-950 dark:border-cyan-500 shadow-sm'
-                    : 'bg-white/80 dark:bg-slate-900/80 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700'
+                    ? 'bg-accent text-accent-contrast border-accent shadow-sm'
+                    : 'bg-card/80 text-fg-muted border-line hover:text-fg hover:border-line-strong'
                 }`}
               >
                 {lang}
@@ -139,7 +139,7 @@ export const GitHubProjects: React.FC<GitHubProjectsProps> = ({
             {[1, 2, 3, 4, 5, 6].map((i) => (
               <div
                 key={i}
-                className="h-48 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-100/50 dark:bg-slate-900/50 animate-pulse p-6"
+                className="h-48 rounded-2xl border border-line bg-muted/50 animate-pulse p-6"
               />
             ))}
           </div>
@@ -154,26 +154,26 @@ export const GitHubProjects: React.FC<GitHubProjectsProps> = ({
                 href={repo.htmlUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative flex flex-col justify-between p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/60 transition-all duration-300 hover:border-indigo-400/50 dark:hover:border-cyan-500/40"
+                className="group relative flex flex-col justify-between p-6 rounded-2xl border border-line/80 bg-card/70 transition-all duration-300 hover:border-accent/50"
               >
                 <div>
                   <div className="flex items-start justify-between gap-3 mb-2">
-                    <h3 className="text-base font-bold text-slate-900 dark:text-white font-mono group-hover:text-indigo-600 dark:group-hover:text-cyan-400 transition-colors break-all">
+                    <h3 className="text-base font-bold text-fg font-mono group-hover:text-accent transition-colors break-all">
                       {repo.name}
                     </h3>
-                    <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white transition-colors shrink-0 mt-0.5" />
+                    <ExternalLink className="w-4 h-4 text-fg-muted group-hover:text-fg transition-colors shrink-0 mt-0.5" />
                   </div>
 
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-3 leading-relaxed mb-4">
+                  <p className="text-xs sm:text-sm text-fg-muted line-clamp-3 leading-relaxed mb-4">
                     {repo.description || 'Public GitHub project repository.'}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 font-mono">
+                <div className="pt-4 border-t border-line flex items-center justify-between text-xs text-fg-muted font-mono">
                   <div className="flex items-center gap-3">
                     {repo.language && (
                       <span className="inline-flex items-center gap-1.5">
-                        <span className="w-2.5 h-2.5 rounded-full bg-cyan-500" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-accent" />
                         <span>{repo.language}</span>
                       </span>
                     )}
@@ -190,7 +190,7 @@ export const GitHubProjects: React.FC<GitHubProjectsProps> = ({
                   </div>
 
                   {repo.updatedAt && (
-                    <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                    <span className="text-[11px] text-fg-muted">
                       {formatDate(repo.updatedAt)}
                     </span>
                   )}
