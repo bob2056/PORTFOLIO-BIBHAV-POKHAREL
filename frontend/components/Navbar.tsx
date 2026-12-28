@@ -104,11 +104,10 @@ export const Navbar: React.FC = () => {
               type="button"
               onClick={openPalette}
               aria-label="Open command palette"
-              title="Command palette (Ctrl+K / Cmd+K)"
-              className="inline-flex h-11 items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-800 px-3 text-xs font-mono text-slate-600 dark:text-slate-300 cursor-pointer"
+              title="Search"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer"
             >
-              <Search className="w-3.5 h-3.5" />
-              <span>Ctrl K</span>
+              <Search className="w-4 h-4" />
             </button>
             <a
               href="https://github.com/bob2056"
